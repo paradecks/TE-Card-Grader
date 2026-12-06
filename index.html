@@ -3,54 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820">
-<meta name="description" content="A transparent, hobbyist-friendly toolkit for trading-card centering analysis and personal grading reports.">
-<title>T&E Card Grader — Measure. Review. Record.</title>
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="T&E Card Grader — a collector-first toolkit for card centering, condition notes and personal grading reports. Built for the love of the hobby.">
+<title>T&E Card Grader — Take Me Out to the Ballgame</title>
 <style>
-:root{--ink:#101820;--panel:#17232d;--panel2:#1d2d38;--paper:#f4f1e9;--muted:#a9b5bc;--lime:#c6f36b;--orange:#f0a45b;--line:rgba(255,255,255,.12)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.04em}.mark{width:38px;height:38px;border:2px solid var(--lime);border-radius:10px;display:grid;place-items:center;color:var(--lime);font-weight:900}
-nav a{text-decoration:none;color:var(--muted);font-size:14px;margin-left:22px}nav a:hover{color:var(--lime)}
-.hero{padding:90px 0 76px;display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
-.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
-h1{font-size:clamp(46px,7vw,78px);line-height:.99;letter-spacing:-.055em;margin:18px 0 24px;max-width:720px}
-h1 span{color:var(--lime)}.lead{font-size:19px;color:#c3cdd2;max-width:610px}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:8px;font-weight:800;text-decoration:none;border:1px solid var(--line)}.primary{background:var(--lime);color:#172016;border-color:var(--lime)}.secondary{color:var(--paper)}.note{font-size:12px;color:var(--muted);margin-top:18px}
-.card-stage{background:radial-gradient(circle at 50% 40%,#334957,#182630 65%);border:1px solid var(--line);border-radius:22px;padding:28px;min-height:390px;display:grid;place-items:center;position:relative;overflow:hidden}
-.card{width:220px;height:310px;border-radius:15px;background:linear-gradient(145deg,#e7e3d8,#9faeb1);padding:10px;box-shadow:0 25px 60px #0008;transform:rotate(7deg);position:relative}
-.card-inner{height:100%;border:2px solid #39454b;border-radius:9px;background:linear-gradient(160deg,#d9b47a,#526f73 55%,#182e39);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-shadow:0 2px 8px #0008}
-.card-inner strong{font-size:30px;letter-spacing:.12em}.card-inner small{letter-spacing:.2em;font-weight:800}
-.measure{position:absolute;inset:28px;border:1px dashed var(--lime);border-radius:5px}.measure:before,.measure:after{content:"";position:absolute;background:var(--lime)}.measure:before{height:1px;left:0;right:0;top:50%}.measure:after{width:1px;top:0;bottom:0;left:50%}
-.badge{position:absolute;bottom:26px;left:22px;background:var(--lime);color:#152019;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:900;transform:rotate(-4deg)}
-section{padding:70px 0;border-top:1px solid var(--line)}.section-head{max-width:670px;margin-bottom:32px}h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.035em;margin:10px 0 14px}.section-head p,.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:25px}.num{color:var(--lime);font-size:12px;font-weight:900;letter-spacing:.16em}.tile h3{font-size:21px;margin:12px 0 8px}.tile p{color:var(--muted);margin:0}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{border-top:2px solid var(--lime);padding:18px 14px 0 0}.step b{font-size:18px}.step p{font-size:14px;color:var(--muted)}
-.callout{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-footer{padding:30px 0 45px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0}.card-stage{min-height:350px}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.callout{display:block}nav .links{display:none}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Rye&display=swap');
+:root{--navy:#102a43;--navy2:#183b56;--cream:#fff4d8;--paper:#f7e8c3;--red:#b9362b;--red2:#8f251f;--gold:#f2bd4b;--ink:#182a36;--muted:#6f6858;--line:rgba(16,42,67,.17);--white:#fffaf0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:inherit}.shell{overflow:hidden}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+.topline{background:var(--red);color:#fff5db;text-align:center;padding:8px 15px;font:11px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+header{background:var(--navy);color:var(--cream);position:relative;z-index:2}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;font-weight:900;letter-spacing:.12em;font-size:13px}
+.brandmark{width:43px;height:43px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:16px Rye,serif;transform:rotate(-8deg);box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 4px var(--gold)}
+.navlinks{display:flex;gap:28px;align-items:center}.navlinks a{text-decoration:none;color:#e8dcbf;font-size:13px;font-weight:700}.navlinks a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--navy)!important;padding:11px 17px;border-radius:3px}
+.hero{position:relative;background:var(--navy);color:var(--cream);padding:66px 0 94px;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background:repeating-linear-gradient(90deg,transparent 0 39px,#fff 40px,transparent 41px 80px)}
+.hero:after{content:"";position:absolute;z-index:-1;left:-8%;right:-8%;bottom:-55px;height:115px;background:var(--cream);border-radius:50% 50% 0 0/28% 28% 0 0}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:35px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font:11px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+.kicker:before{content:"";width:30px;height:2px;background:var(--red)}
+h1{font:clamp(52px,7.3vw,94px)/.96 Rye,Georgia,serif;letter-spacing:-.035em;margin:22px 0 22px;max-width:690px;font-weight:400}
+h1 em{font-style:normal;color:var(--gold);display:block}
+.lead{max-width:560px;color:#e3dac6;font-size:18px;line-height:1.7}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:29px}
+.btn{min-height:49px;padding:13px 19px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:900;font-size:13px;letter-spacing:.035em;border-radius:3px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}.btn-gold{background:var(--gold);color:var(--navy);box-shadow:4px 4px 0 var(--red)}.btn-outline{border:1px solid #b5c4ca;color:var(--cream)}
+.hero-note{margin-top:20px;color:#b9c5c8;font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.artboard{min-height:440px;position:relative;display:grid;place-items:center}
+.sunburst{position:absolute;width:min(410px,90%);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from -8deg,rgba(242,189,75,.16) 0deg 7deg,transparent 7deg 14deg);mask-image:radial-gradient(circle,transparent 0 31%,#000 32% 100%)}
+.baseball-card{width:250px;height:360px;background:var(--paper);padding:9px;position:relative;z-index:1;transform:rotate(7deg);box-shadow:16px 22px 0 rgba(0,0,0,.22),0 35px 65px #0007;border-radius:5px}
+.card-border{height:100%;border:2px solid var(--red);padding:7px;position:relative;background:linear-gradient(180deg,#f9e9c7,#e7c98b)}
+.card-top{display:flex;justify-content:space-between;font:9px 'DM Mono',monospace;letter-spacing:.08em;color:var(--red);font-weight:700}
+.player-art{height:235px;margin:8px 0;background:linear-gradient(180deg,#8bb0ae 0%,#d4d0a5 62%,#b48c50 63%,#d3b46e 100%);position:relative;overflow:hidden;border:1px solid #8b754e}
+.stadium-sun{position:absolute;width:62px;height:62px;border-radius:50%;background:#f8d66e;top:21px;right:22px;box-shadow:0 0 0 12px #f8d66e33}
+.bleachers{position:absolute;bottom:45px;left:-10px;right:-10px;height:45px;background:repeating-linear-gradient(90deg,#d5c48b 0 8px,#a88d5e 8px 11px);border-top:4px solid #f3e4bb}
+.player{position:absolute;bottom:15px;left:50%;width:125px;height:174px;transform:translateX(-50%)}
+.player .body{position:absolute;bottom:0;left:26px;width:77px;height:105px;background:var(--red);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.player .head{position:absolute;top:10px;left:47px;width:39px;height:43px;background:#b9784d;border-radius:48%}
+.player .cap{position:absolute;top:1px;left:41px;width:53px;height:17px;background:var(--navy);border-radius:50% 50% 5px 5px;transform:rotate(-7deg)}
+.player .cap:after{content:"";position:absolute;width:25px;height:6px;background:var(--navy);right:-12px;bottom:-3px;transform:rotate(12deg)}
+.player .bat{position:absolute;width:9px;height:137px;background:#e8d3a1;left:106px;top:0;transform:rotate(-30deg);border-radius:5px;box-shadow:inset -2px 0 #ae8750}
+.player .arm{position:absolute;width:19px;height:73px;background:#b9784d;top:48px;left:80px;transform:rotate(-48deg);border-radius:10px}
+.card-name{font:19px Rye,serif;color:var(--navy);text-align:center;line-height:1.2}
+.card-sub{font:8px 'DM Mono',monospace;color:var(--red);text-align:center;letter-spacing:.16em;margin-top:3px}
+.card-stamp{position:absolute;right:-31px;bottom:41px;z-index:2;background:var(--gold);color:var(--navy);padding:10px 13px;transform:rotate(-8deg);font:10px 'DM Mono',monospace;box-shadow:3px 4px 0 var(--red)}
+.ticket{position:absolute;z-index:2;left:2%;bottom:33px;width:190px;background:var(--white);color:var(--navy);padding:13px 16px;border:1px dashed var(--red);transform:rotate(-9deg);box-shadow:0 9px 22px #0003}
+.ticket small{font:9px 'DM Mono',monospace;letter-spacing:.12em;color:var(--red)}.ticket strong{display:block;font:22px Rye,serif}.ticket span{font:9px 'DM Mono',monospace}
+.cracker{position:absolute;right:1%;top:27px;z-index:2;width:87px;height:114px;background:var(--red);border:4px solid var(--gold);transform:rotate(9deg);box-shadow:5px 7px 0 #081b2a55;color:var(--gold);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.cracker:before{content:"";position:absolute;inset:5px;border:1px solid var(--gold)}
+.cracker b{font:13px Rye,serif;line-height:1.1}.cracker small{font:7px 'DM Mono',monospace;letter-spacing:.1em;margin-top:7px}
+.marquee{background:var(--red);color:#fff0d1;padding:12px 0;text-align:center;font:11px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+.marquee span{color:var(--gold);padding:0 16px}
+main{background:var(--cream)}section{padding:78px 0}.section-label{font:11px 'DM Mono',monospace;color:var(--red);letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h2{font:clamp(34px,4.5vw,56px)/1.05 Rye,Georgia,serif;color:var(--navy);font-weight:400;margin:13px 0 16px}
+.intro{max-width:680px;color:#625d50;font-size:17px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.feature{background:var(--white);border:1px solid #e3d4b3;padding:27px 25px;box-shadow:4px 5px 0 #e7d7b5;position:relative}
+.feature:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:var(--red)}
+.feature-no{font:11px 'DM Mono',monospace;color:var(--red);letter-spacing:.14em}
+.feature h3{font:24px Rye,serif;color:var(--navy);margin:15px 0 8px;font-weight:400}
+.feature p{margin:0;color:#6e6759;font-size:14px}
+.process{background:#eadbb8;position:relative}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.process-step{border-top:2px solid var(--red);padding:17px 12px 0 0}
+.process-step b{font:22px Rye,serif;color:var(--navy);font-weight:400}.process-step p{font-size:13px;color:#6c6557}
+.callout{background:var(--navy);color:var(--cream);padding:45px;display:flex;align-items:center;justify-content:space-between;gap:25px;position:relative;overflow:hidden}
+.callout:after{content:"★";position:absolute;right:22%;top:-80px;font-size:230px;color:#ffffff08}
+.callout h2{color:var(--cream);max-width:630px}.callout p{color:#c9d2ce;max-width:600px}
+footer{background:var(--navy);color:#c6c9bd;padding:30px 0 38px;font-size:12px}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{font:16px Rye,serif;color:var(--gold)}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero{padding:52px 0 75px}.artboard{min-height:410px}.feature-grid{grid-template-columns:1fr}.process-grid{grid-template-columns:1fr 1fr}.navlinks a:not(.nav-cta){display:none}}
+@media(max-width:480px){.wrap{width:min(100% - 30px,1160px)}nav{height:70px}.brand{font-size:11px}.hero h1{font-size:55px}.lead{font-size:16px}.artboard{min-height:370px}.baseball-card{transform:scale(.86) rotate(7deg)}.ticket{left:-1%;bottom:16px;transform:scale(.8) rotate(-9deg)}.cracker{right:0;transform:scale(.85) rotate(9deg)}.process-grid{grid-template-columns:1fr 1fr}.callout{padding:28px 22px;display:block}.callout .btn{margin-top:10px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav><div class="brand"><div class="mark">T&amp;E</div><span>CARD GRADER</span></div><div class="links"><a href="#features">Features</a><a href="#workflow">How it works</a><a href="PRODUCT.md">Product details</a><a href="https://github.com/paradecks/TE-Card-Grader">GitHub</a></div></nav>
-<main>
-<div class="hero">
-<div><div class="eyebrow">Built for the collector community</div><h1>Know your card.<br><span>Show your work.</span></h1><p class="lead">A practical toolkit for card centering analysis, condition notes, and clean personal grading reports. Made for hobbyists who want to measure, learn, and keep better records.</p><div class="actions"><a class="btn primary" href="https://github.com/paradecks/TE-Card-Grader">Explore the project on GitHub</a><a class="btn secondary" href="#features">See what’s inside</a></div><p class="note">Early-stage open-source project · Hobby use · No professional grading claims</p></div>
-<div class="card-stage" aria-label="Illustration of a trading card with centering measurement guides"><div class="card"><div class="card-inner"><small>COLLECTOR SERIES</small><strong>T&amp;E</strong><small>CARD STUDY</small><div class="measure"></div></div></div><div class="badge">CENTERING • REVIEW • REPORT</div></div>
+<div class="shell">
+<div class="topline">A little old-school baseball spirit. A whole lot of card-collecting love.</div>
+<header><div class="wrap"><nav>
+<a class="brand" href="#"><span class="brandmark">T&amp;E</span><span>T&amp;E CARD GRADER</span></a>
+<div class="navlinks"><a href="#tools">The toolkit</a><a href="#workflow">How it works</a><a href="PRODUCT.md">About the project</a><a class="nav-cta" href="https://github.com/paradecks/TE-Card-Grader">Follow the build ↗</a></div>
+</nav></div></header>
+<section class="hero"><div class="wrap hero-grid">
+<div><div class="kicker">For the love of the hobby</div>
+<h1>Every card<br>has a <em>story.</em></h1>
+<p class="lead">From the first pack you ever ripped to the card you’ve been chasing for years — give your collection a little extra care. Measure centering, record condition, and create keepsake-quality reports with a collector-first toolkit.</p>
+<div class="hero-actions"><a class="btn btn-gold" href="https://github.com/paradecks/TE-Card-Grader">Explore the project on GitHub ↗</a><a class="btn btn-outline" href="#tools">Take a look around</a></div>
+<div class="hero-note">Independent hobby project · Built for collectors · Open-source release in progress</div></div>
+<div class="artboard" role="img" aria-label="A nostalgic illustrated baseball trading card, ballpark ticket and crackerjack box">
+<div class="sunburst"></div>
+<div class="baseball-card"><div class="card-border"><div class="card-top"><span>THE COLLECTOR SERIES</span><span>NO. 001</span></div><div class="player-art"><div class="stadium-sun"></div><div class="bleachers"></div><div class="player"><div class="bat"></div><div class="head"></div><div class="cap"></div><div class="body"></div><div class="arm"></div></div></div><div class="card-name">The Ballpark Kid</div><div class="card-sub">A CLASSIC NEVER GOES OUT OF STYLE</div></div></div>
+<div class="card-stamp">CENTERING<br>CHECKED ★</div>
+<div class="ticket"><small>ADMIT ONE · SECTION 04</small><strong>Take Me Out</strong><span>TO THE BALL GAME · EST. FOREVER</span></div>
+<div class="cracker"><b>CRACKER<br>JACK</b><small>PRIZE INSIDE!</small></div>
 </div>
-<section id="features"><div class="section-head"><div class="eyebrow">The toolkit</div><h2>Three useful tools.<br>One collector workflow.</h2><p>Start with a measurement, add your observations, then create a report you can keep or share.</p></div>
-<div class="grid">
-<article class="tile"><div class="num">01 / MEASURE</div><h3>Centering Scanner</h3><p>Load a card photo, place measurement points, and review horizontal and vertical border relationships with an overall centering read.</p></article>
-<article class="tile"><div class="num">02 / DOCUMENT</div><h3>Report Builder</h3><p>Bring together card details, front and back images, centering values, inspection notes, and a print-friendly report.</p></article>
-<article class="tile"><div class="num">03 / ORGANIZE</div><h3>Mobile Grading</h3><p>Record card details and condition notes, preview a slab-style presentation, and work with image and JSON exports.</p></article>
 </div></section>
-<section id="workflow"><div class="section-head"><div class="eyebrow">Simple by design</div><h2>From photo to personal record.</h2><p>The intended workflow keeps the collector in control. Measurements, manual observations, and estimates should always be clearly distinguished.</p></div>
-<div class="steps"><div class="step"><b>Capture</b><p>Add front and back images and basic card details.</p></div><div class="step"><b>Measure</b><p>Review centering and document how measurements were made.</p></div><div class="step"><b>Assess</b><p>Record corners, edges, surface, and personal observations.</p></div><div class="step"><b>Report</b><p>Create a clean report for your own collection records or sharing.</p></div></div></section>
-<section><div class="callout"><div><div class="eyebrow">Made to grow with the community</div><h2>Open tools. Clear measurements. Better collecting.</h2><p class="muted">Explore the source, follow development, and help shape a useful hobbyist tool.</p></div><a class="btn primary" href="https://github.com/paradecks/TE-Card-Grader">Visit GitHub ↗</a></div></section>
+<div class="marquee">Collect the memories <span>✦</span> Respect the details <span>✦</span> Love the hobby <span>✦</span> Keep the story</div>
+<main>
+<section id="tools"><div class="wrap">
+<div class="section-label">Your collector's workbench</div><h2>Three tools. One happy place<br>for your cards.</h2>
+<p class="intro">We’re bringing the original T&amp;E tools together into one simple experience — made to help hobbyists document what they see, understand what they measure, and keep a better record of the cards they love.</p>
+<div class="feature-grid">
+<article class="feature"><div class="feature-no">01 / THE MEASURE</div><h3>Centering Scanner</h3><p>Bring in a card photo, inspect its borders, and review horizontal and vertical centering measurements with a clear visual guide.</p></article>
+<article class="feature"><div class="feature-no">02 / THE KEEPSAKE</div><h3>Grading Report Studio</h3><p>Bring card details, front-and-back images, measurements, and your own inspection notes together in a clean, printable report.</p></article>
+<article class="feature"><div class="feature-no">03 / THE COLLECTION</div><h3>Mobile Card Records</h3><p>Keep condition notes, preview a slab-inspired presentation, and export your personal records and images.</p></article>
+</div>
+</div></section>
+<section class="process" id="workflow"><div class="wrap">
+<div class="section-label">A good day at the ballpark</div><h2>Open a pack. Make a memory.<br>Keep the details.</h2>
+<p class="intro">The tools are designed to keep you in the driver's seat. Your observations stay yours, and measurements are presented as measurements — not a promise of a professional grade.</p>
+<div class="process-grid">
+<div class="process-step"><b>01 · Capture</b><p>Add the front and back of your card and enter the details you know.</p></div>
+<div class="process-step"><b>02 · Measure</b><p>Review centering and see how the border measurements compare.</p></div>
+<div class="process-step"><b>03 · Inspect</b><p>Record your own notes on corners, edges, surface, and overall condition.</p></div>
+<div class="process-step"><b>04 · Remember</b><p>Build a report or export a record for your collection archive.</p></div>
+</div>
+</div></section>
+<section><div class="wrap"><div class="callout"><div><div class="section-label" style="color:#f2bd4b">Pull up a seat, collector</div><h2>The best part of collecting is the story behind the card.</h2><p>We’re rebuilding T&amp;E Card Grader for the hobby community, with transparent tools, local-first thinking, and room to grow together.</p></div><a class="btn btn-gold" href="https://github.com/paradecks/TE-Card-Grader">Follow along on GitHub ↗</a></div></div></section>
 </main>
-<footer><span>© T&amp;E Card Grader · Independent hobby project</span><span>Not affiliated with or endorsed by any professional grading company.</span></footer>
+<footer><div class="wrap footer-row"><span class="footer-brand">T&amp;E CARD GRADER</span><span>Independent collector project · Open-source release in progress</span><span>Not affiliated with or endorsed by PSA, SGC, or any grading company.</span></div></footer>
 </div>
 </body>
 </html>
