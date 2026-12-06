@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="A transparent, hobbyist-friendly toolkit for trading-card centering analysis and personal grading reports.">
+<title>T&E Card Grader — Measure. Review. Record.</title>
+<style>
+:root{--ink:#101820;--panel:#17232d;--panel2:#1d2d38;--paper:#f4f1e9;--muted:#a9b5bc;--lime:#c6f36b;--orange:#f0a45b;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.04em}.mark{width:38px;height:38px;border:2px solid var(--lime);border-radius:10px;display:grid;place-items:center;color:var(--lime);font-weight:900}
+nav a{text-decoration:none;color:var(--muted);font-size:14px;margin-left:22px}nav a:hover{color:var(--lime)}
+.hero{padding:90px 0 76px;display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+h1{font-size:clamp(46px,7vw,78px);line-height:.99;letter-spacing:-.055em;margin:18px 0 24px;max-width:720px}
+h1 span{color:var(--lime)}.lead{font-size:19px;color:#c3cdd2;max-width:610px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:8px;font-weight:800;text-decoration:none;border:1px solid var(--line)}.primary{background:var(--lime);color:#172016;border-color:var(--lime)}.secondary{color:var(--paper)}.note{font-size:12px;color:var(--muted);margin-top:18px}
+.card-stage{background:radial-gradient(circle at 50% 40%,#334957,#182630 65%);border:1px solid var(--line);border-radius:22px;padding:28px;min-height:390px;display:grid;place-items:center;position:relative;overflow:hidden}
+.card{width:220px;height:310px;border-radius:15px;background:linear-gradient(145deg,#e7e3d8,#9faeb1);padding:10px;box-shadow:0 25px 60px #0008;transform:rotate(7deg);position:relative}
+.card-inner{height:100%;border:2px solid #39454b;border-radius:9px;background:linear-gradient(160deg,#d9b47a,#526f73 55%,#182e39);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-shadow:0 2px 8px #0008}
+.card-inner strong{font-size:30px;letter-spacing:.12em}.card-inner small{letter-spacing:.2em;font-weight:800}
+.measure{position:absolute;inset:28px;border:1px dashed var(--lime);border-radius:5px}.measure:before,.measure:after{content:"";position:absolute;background:var(--lime)}.measure:before{height:1px;left:0;right:0;top:50%}.measure:after{width:1px;top:0;bottom:0;left:50%}
+.badge{position:absolute;bottom:26px;left:22px;background:var(--lime);color:#152019;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:900;transform:rotate(-4deg)}
+section{padding:70px 0;border-top:1px solid var(--line)}.section-head{max-width:670px;margin-bottom:32px}h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.035em;margin:10px 0 14px}.section-head p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:25px}.num{color:var(--lime);font-size:12px;font-weight:900;letter-spacing:.16em}.tile h3{font-size:21px;margin:12px 0 8px}.tile p{color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{border-top:2px solid var(--lime);padding:18px 14px 0 0}.step b{font-size:18px}.step p{font-size:14px;color:var(--muted)}
+.callout{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+footer{padding:30px 0 45px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0}.card-stage{min-height:350px}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.callout{display:block}nav .links{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="brand"><div class="mark">T&amp;E</div><span>CARD GRADER</span></div><div class="links"><a href="#features">Features</a><a href="#workflow">How it works</a><a href="PRODUCT.md">Product details</a><a href="https://github.com/paradecks/TE-Card-Grader">GitHub</a></div></nav>
+<main>
+<div class="hero">
+<div><div class="eyebrow">Built for the collector community</div><h1>Know your card.<br><span>Show your work.</span></h1><p class="lead">A practical toolkit for card centering analysis, condition notes, and clean personal grading reports. Made for hobbyists who want to measure, learn, and keep better records.</p><div class="actions"><a class="btn primary" href="https://github.com/paradecks/TE-Card-Grader">Explore the project on GitHub</a><a class="btn secondary" href="#features">See what’s inside</a></div><p class="note">Early-stage open-source project · Hobby use · No professional grading claims</p></div>
+<div class="card-stage" aria-label="Illustration of a trading card with centering measurement guides"><div class="card"><div class="card-inner"><small>COLLECTOR SERIES</small><strong>T&amp;E</strong><small>CARD STUDY</small><div class="measure"></div></div></div><div class="badge">CENTERING • REVIEW • REPORT</div></div>
+</div>
+<section id="features"><div class="section-head"><div class="eyebrow">The toolkit</div><h2>Three useful tools.<br>One collector workflow.</h2><p>Start with a measurement, add your observations, then create a report you can keep or share.</p></div>
+<div class="grid">
+<article class="tile"><div class="num">01 / MEASURE</div><h3>Centering Scanner</h3><p>Load a card photo, place measurement points, and review horizontal and vertical border relationships with an overall centering read.</p></article>
+<article class="tile"><div class="num">02 / DOCUMENT</div><h3>Report Builder</h3><p>Bring together card details, front and back images, centering values, inspection notes, and a print-friendly report.</p></article>
+<article class="tile"><div class="num">03 / ORGANIZE</div><h3>Mobile Grading</h3><p>Record card details and condition notes, preview a slab-style presentation, and work with image and JSON exports.</p></article>
+</div></section>
+<section id="workflow"><div class="section-head"><div class="eyebrow">Simple by design</div><h2>From photo to personal record.</h2><p>The intended workflow keeps the collector in control. Measurements, manual observations, and estimates should always be clearly distinguished.</p></div>
+<div class="steps"><div class="step"><b>Capture</b><p>Add front and back images and basic card details.</p></div><div class="step"><b>Measure</b><p>Review centering and document how measurements were made.</p></div><div class="step"><b>Assess</b><p>Record corners, edges, surface, and personal observations.</p></div><div class="step"><b>Report</b><p>Create a clean report for your own collection records or sharing.</p></div></div></section>
+<section><div class="callout"><div><div class="eyebrow">Made to grow with the community</div><h2>Open tools. Clear measurements. Better collecting.</h2><p class="muted">Explore the source, follow development, and help shape a useful hobbyist tool.</p></div><a class="btn primary" href="https://github.com/paradecks/TE-Card-Grader">Visit GitHub ↗</a></div></section>
+</main>
+<footer><span>© T&amp;E Card Grader · Independent hobby project</span><span>Not affiliated with or endorsed by any professional grading company.</span></footer>
+</div>
+</body>
+</html>
