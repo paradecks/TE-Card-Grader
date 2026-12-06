@@ -1,56 +1,69 @@
 # T&E Card Grader
 
-**A hobbyist-friendly toolkit for card centering analysis and grading-report creation.**
+**A collector-first toolkit for card centering, condition notes, and personal card records.**
 
-T&E Card Grader is an independent, community-oriented project built from three original browser-based tools: a centering scanner, a certification/report builder, and a mobile grading interface. The goal is to preserve the original workflows, make them easier to understand and use, and grow them into a polished toolset for collectors.
+T&E Card Grader is an independent hobby project being rebuilt from three original browser-based tools: a centering scanner, a report/certification layout creator, and a mobile grading interface. The goal is to preserve the spirit of the originals and combine their useful workflows into a clear, approachable workbench for collectors.
 
-> **Project status:** early-stage source preservation and product development. This repository is not affiliated with PSA, SGC, FCG, or any other grading company. Results are estimates for personal hobby use—not professional authentication, grading, or guarantees of market value.
+> **Status:** first integrated browser workbench prototype is committed under `app/`. It is a functional starting point, not yet a production-validated grading system. This project is not affiliated with PSA, SGC, FCG, or any other grading company.
 
-## What is here
+## Current prototype
 
-The initial source package contains three standalone HTML applications:
+Open [app/index.html](app/index.html) in a modern browser, or serve the repository root with any static web server and visit `/app/`.
 
-1. **Centering Scanner** — upload a card image, mark measurement points, inspect horizontal and vertical centering, and review an overall read.
-2. **Certification Report Builder** — assemble a card report with identifying details, images, grade fields, inspection notes, centering values, and print/PDF output.
-3. **Mobile Grading Interface** — enter card details, preview a slab-style presentation, save and export records, and generate image-based outputs.
+The current local-first prototype includes:
 
-The original files are being preserved as the baseline. Their calculations and behavior should be verified before they are refactored or combined.
+- **Centering Scanner:** upload a card image for an in-browser preview; enter left/right and top/bottom border measurements; see the resulting side-to-side ratios update live.
+- **Report Studio:** enter card identity, personal assessment, corners/edges/surface observations, review date, and notes; attach centering values; print a report.
+- **Collection:** save records in browser local storage, load or delete records, export a JSON backup, and import a JSON backup.
+- **Privacy:** card images are read locally by the browser. No account, backend, analytics, or image upload is required.
+
+The current centering workflow is **manual measurement entry**. The image overlay is a visual guide only; it does not detect card edges or automatically measure borders. Measurements and personal assessments are not professional grades.
+
+## Hostinger deployment
+
+This is a static HTML application and does not require Node.js, PHP, a database, or a build step.
+
+1. Download or clone this repository.
+2. In Hostinger File Manager, open the document root for the intended subdomain or directory.
+3. Upload the contents of the repository's `app/` folder into that document root if deploying the workbench by itself. Keep `index.html` at the document root.
+4. Alternatively, upload the repository root to publish the landing page and retain the app at the `/app/` path.
+5. Visit the domain and test image preview, measurements, save/load, JSON export/import, and print on desktop and mobile.
+
+For a dedicated subdomain, point its document root to a folder containing the contents of `app/`. Do not upload GitHub credentials, private keys, or unrelated project files to public web root.
+
+## Original source preservation
+
+The original archive was inventoried and documented in [docs/ORIGINAL-SOURCE.md](docs/ORIGINAL-SOURCE.md). The original HTML files should remain preserved as historical source material and must not be silently overwritten by rebuilt versions. Their calculations and behavior require independent verification before any original grading logic is represented as validated.
 
 ## Product direction
 
-- Keep the measurement logic transparent and testable.
-- Make the tools approachable for collectors and hobbyists.
-- Connect scanner measurements to the report workflow.
-- Improve usability, accessibility, documentation, and reliability.
-- Keep core workflows usable locally without requiring an account or cloud service.
-- Build toward a polished desktop-friendly experience while retaining a lightweight browser option where practical.
-
-## Quick start
-
-The original tools are standalone HTML files. Once the source files are present in the repository, open the relevant HTML file in a modern browser. No server or account should be required for the basic local workflow.
-
-See [PRODUCT.md](PRODUCT.md) for the product brief, feature inventory, limitations, and roadmap. See [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes.
+- Keep calculations transparent, explainable, and testable.
+- Clearly distinguish user-entered measurements, derived ratios, personal observations, and any future automated estimates.
+- Keep core workflows usable locally without an account or cloud service.
+- Improve image handling, measurement guidance, accessibility, mobile layout, and report quality.
+- Preserve each source version and document meaningful changes.
 
 ## Important limitations
 
-- Centering measurements depend on image quality, perspective, crop, and accurate point placement.
+- Measurements depend on consistent units and the accuracy of the user's observations.
+- Image perspective, crop, lighting, and image quality can affect what a collector sees.
 - A centering ratio is not a complete card grade.
-- Corner, edge, and surface assessments may involve subjective/manual input.
-- Any displayed grading-company names or comparison fields are references entered by the user; this project is not endorsed by those companies.
-- Certification numbers and verification links are user-provided data unless explicitly connected to an authoritative source.
-- Do not treat generated reports as official grading certificates.
+- Corner, edge, and surface assessments are subjective/manual inputs.
+- This project does not authenticate cards, verify certification numbers, predict third-party grades, or guarantee market value.
+- Never present a personal report as an official grading certificate.
 
 ## Open-source release
 
-The project is intended for open-source release for hobbyists. The license is **not yet selected**; until a license file is added, all rights remain reserved by the copyright holder. Please do not assume that public repository access grants permission to redistribute or relicense the source.
+The project is intended for an open-source hobbyist release. A license has not yet been selected. Until a license file is added, all rights remain reserved; public repository visibility alone does not grant permission to redistribute or relicense the source.
 
 ## Project links
 
-- Product landing page: [index.html](index.html)
-- Product brief and roadmap: [PRODUCT.md](PRODUCT.md)
-- Original source notes: [docs/ORIGINAL-SOURCE.md](docs/ORIGINAL-SOURCE.md)
-- Contribution guide: [CONTRIBUTING.md](CONTRIBUTING.md)
+- [Product landing page](index.html)
+- [Collector workbench](app/index.html)
+- [Product brief and roadmap](PRODUCT.md)
+- [Original source notes](docs/ORIGINAL-SOURCE.md)
+- [Contribution guide](CONTRIBUTING.md)
 
 ## Disclaimer
 
-T&E Card Grader is an independent hobby project. It does not authenticate cards, provide professional grading, or guarantee a grade, sale price, or collectible value. Users are responsible for their measurements, data, and decisions.
+T&E Card Grader is an independent hobby project. It does not authenticate cards, provide professional grading, or guarantee a grade, sale price, or collectible value. Users are responsible for their measurements, records, and decisions.
