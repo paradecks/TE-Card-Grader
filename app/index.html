@@ -68,3 +68,14 @@ $('importJson').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{co
 $('clearCollection').onclick=()=>{if(confirm('Permanently clear all locally saved card records in this browser? Export a backup first if needed.')){setRecords([]);renderRecords()}};
 $('date').value=new Date().toISOString().slice(0,10);updateMeasures();renderRecords();
 </script></body></html>
+
+/* Desktop readability refinement — keep the collector-workbench character. */
+@media (min-width: 1024px) {
+  body { font-size: 16px; line-height: 1.65; }
+  .wrap { width: min(1320px, calc(100% - 96px)); }
+  p { max-width: 68ch; line-height: 1.75; }
+  .panel { padding: 30px; }
+  .grid { gap: 24px; }
+  label { font-size: 13px; }
+  .small { line-height: 1.6; }
+}
