@@ -2,15 +2,25 @@ services:
   card-grader-api:
     build: ./api
     restart: unless-stopped
+    init: true
     env_file: [.env]
     ports:
       - "127.0.0.1:8000:8000"
     networks: [card-grader-private]
     security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
     read_only: true
-    tmpfs: [/tmp:size=32m,noexec,nosuid]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,mode=1777
     mem_limit: 768m
     cpus: 1.0
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
 networks:
   card-grader-private:
     driver: bridge
