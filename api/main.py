@@ -1,4 +1,4 @@
-"""Opt-in T&E visual inspection API. Images are processed in memory only."""
+"""Opt-in T&E visual inspection API. Uploads are not persisted to application storage."""
 from __future__ import annotations
 import base64, io, json, os, time
 from collections import defaultdict, deque
