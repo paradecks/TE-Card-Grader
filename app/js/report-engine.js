@@ -6,9 +6,9 @@
  function render(record){
   const r=record||{},i=r.identity||{},c=r.condition||{},m=r.centering||{},e=r.evidence||{};
   const title=[i.year,i.manufacturer,i.subject,i.cardNumber].filter(Boolean).join(' · ')||'Untitled card';
+  const field=(label,value)=>'<div><b>'+esc(label)+'</b><span>'+esc(value||'Not assessed')+'</span></div>';
   const sports=r.editionData?.sports||{};
   const sportsFields='<div class="report-fields">'+field('Sport',sports.sport)+field('League',sports.league)+field('Team',sports.team)+field('Parallel / insert',sports.parallel)+field('Serial numbering',sports.serialNumber)+field('Rookie designation',sports.rookie)+field('Autograph / memorabilia',sports.autograph)+'</div>';
-  const field=(label,value)=>'<div><b>'+esc(label)+'</b><span>'+esc(value||'Not assessed')+'</span></div>';
   const observations=[
    field('Corners',c.corners),field('Edges',c.edges),field('Surface',c.surface),
    field('Overall personal assessment',c.overall)
