@@ -9,6 +9,7 @@ This project is prepared for GitHub-first deployment. No App Builder is involved
 - Docker Compose service with API port bound to `127.0.0.1:8000`.
 - Nginx HTTPS reverse-proxy location in `deploy/nginx-api-location.conf`.
 - Baseline HTTPS security headers in `deploy/nginx-security-headers.conf`.
+- Nginx shared rate/connection zones in `deploy/nginx-rate-limit-http.conf`.
 - AI disabled by default; no provider secret or model ID is committed.
 - API container uses read-only root filesystem and ephemeral tmpfs for temporary request buffers.
 
@@ -35,7 +36,7 @@ This project is prepared for GitHub-first deployment. No App Builder is involved
 3. Create the subdomain and document root; verify DNS and HTTPS.
 4. Deploy the static site from the approved GitHub branch.
 5. Deploy the optional API container with `AI_ANALYSIS_ENABLED=false`.
-6. Add `deploy/nginx-security-headers.conf` and `deploy/nginx-api-location.conf` to the HTTPS virtual host, validate Nginx, reload it and verify `/api/health` through HTTPS.
+6. Include `deploy/nginx-rate-limit-http.conf` inside the Nginx `http {}` context. Add `deploy/nginx-security-headers.conf` and `deploy/nginx-api-location.conf` to the HTTPS virtual host, validate Nginx, reload it and verify `/api/health` through HTTPS.
 7. Test the free tools first. Keep AI disabled until the separate security and privacy gates pass.
 
 ## Do not send in chat
