@@ -20,6 +20,8 @@ jobs:
           node --check app/js/report-engine.js
       - name: Test record migration and report rendering
         run: node tests/record-schema.test.js
+      - name: Check embedded workbench script
+        run: node tests/check-inline-script.js
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
