@@ -22,7 +22,7 @@ Open app/index.html in a modern browser or serve the repository root and visit /
 - Front/back card image intake, held locally in browser storage.
 - Detailed printable report with identity, centering, condition observations, photo evidence, limitations and provenance.
 - Versioned v2 record schema with migration from v1.
-- Local collection records, search, tags, acquisition date/source and JSON export/import.
+- Local collection records, search, tags, acquisition date/source and JSON export/import and CSV collection export.
 - Optional AI analysis UI requiring explicit per-request consent; it activates only when the optional backend is deployed and enabled.
 
 ## Optional AI API
