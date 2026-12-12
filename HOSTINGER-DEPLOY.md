@@ -5,7 +5,7 @@
 - Local-first collector workbench at /app/.
 - Optional FastAPI visual-inspection service in /api/.
 - Docker Compose binds the API only to host loopback on 127.0.0.1:8000.
-- Nginx snippets: deploy/nginx-api-location.conf and deploy/nginx-security-headers.conf.
+- Nginx snippets: deploy/nginx-rate-limit-http.conf (http context), deploy/nginx-api-location.conf (server/location), and deploy/nginx-security-headers.conf (HTTPS server).
 - AI is disabled by default. No key or model is committed.
 
 ## Static site deployment
@@ -21,7 +21,7 @@
 3. Copy api/.env.example to a protected root-level .env file; set permissions to 600.
 4. Set AI_ANALYSIS_ENABLED=false initially. Keep OPENAI_API_KEY and OPENAI_MODEL blank until a model is selected and reviewed.
 5. Run docker compose up -d --build. The API is bound to 127.0.0.1:8000, not exposed to the public internet.
-6. Add deploy/nginx-security-headers.conf and deploy/nginx-api-location.conf inside the subdomain's HTTPS server block, test Nginx configuration, then reload Nginx.
+6. Include deploy/nginx-rate-limit-http.conf inside the Nginx http context; include deploy/nginx-security-headers.conf and deploy/nginx-api-location.conf inside the subdomain's HTTPS server block. Test Nginx configuration, then reload Nginx.
 7. Verify /api/health through the HTTPS subdomain. It should report AI disabled until deliberately configured.
 8. Do not enable AI until authentication, production rate limiting, privacy/terms, provider retention review, model selection, costs and representative tests are complete.
 
