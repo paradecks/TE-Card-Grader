@@ -28,7 +28,7 @@
 ## Current limitations and safeguards
 - Centering remains manual/eight-point image-plane marking; no automatic card-edge detection or perspective correction.
 - AI is a server-side foundation, not a live grading service. It requires explicit per-request consent and is disabled by default.
-- Images are transmitted to the configured AI provider only after consent. The API does not persist uploads; provider processing/retention is governed by provider terms and account controls.
+- Images are transmitted to the configured AI provider only after consent. The API does not save uploads to persistent application storage; multipart request buffering may use temporary runtime storage (the provided container mounts /tmp as tmpfs). Provider processing/retention is governed by provider terms and account controls.
 - AI output is a visual hypothesis with confidence and mandatory human review. It does not authenticate, issue or predict professional grades, or value cards.
 - Checkout and subscriptions are not connected. Displayed prices are proposals only.
 - The repository's public visibility does not grant reuse rights. No open-source license has been selected.
