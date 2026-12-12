@@ -67,3 +67,12 @@ The project is intended for an open-source hobbyist release. A license has not y
 ## Disclaimer
 
 T&E Card Grader is an independent hobby project. It does not authenticate cards, provide professional grading, or guarantee a grade, sale price, or collectible value. Users are responsible for their measurements, records, and decisions.
+
+
+## T&E Hobby Tools umbrella
+
+This product is indexed by the umbrella repository [paradecks/Hobby-Tools](https://github.com/paradecks/Hobby-Tools). The product-specific repository remains the source of truth for the Card Grader workbench.
+
+## Revival work
+
+The combined revival roadmap is in [docs/REVIVAL-PLAN.md](docs/REVIVAL-PLAN.md), with the repository relationship in [docs/HOBBY-TOOLS-RELATIONSHIP.md](docs/HOBBY-TOOLS-RELATIONSHIP.md). The original owner-supplied ZIPs and extracted tools are preserved in the separate revival delivery package; future integration must not overwrite those originals.
