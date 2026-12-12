@@ -17,6 +17,9 @@ for(const [name,file] of products){
  assert(detail.includes('<title>')&&detail.includes(name),'detail page title missing '+name);
 }
 assert(home.includes('Five products. Two stay free.'));
+const slabApp=fs.readFileSync(path.join(root,'app/slab-studio.html'),'utf8');
+assert(slabApp.includes('Export PNG')&&slabApp.includes('Print label'));
+assert(fs.readFileSync(path.join(root,'products/slab-studio.html'),'utf8').includes('../app/slab-studio.html'));
 assert(pricing.includes('Free forever'));
 assert(pricing.includes('$2.49'));
 assert(pricing.includes('$9.99'));
