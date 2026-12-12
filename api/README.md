@@ -12,7 +12,7 @@ Optional FastAPI visual-inspection service. Images are decoded, resized and re-e
 
 ## Safeguards
 - Every request requires explicit consent_to_external_processing=true.
-- JPEG, PNG and WebP only; image-size limit is configurable.
+- JPEG, PNG and WebP only; upload bytes, pixel count and resized edge length are configurable to limit decompression and memory abuse.
 - Provider keys are server-only; never place them in browser code or commit them.
 - Requests use store=false. Provider processing and retention remain subject to the provider's current terms and account controls.
 - Basic in-memory throttling is a development guard, not production abuse protection.
