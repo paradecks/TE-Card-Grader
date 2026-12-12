@@ -20,6 +20,7 @@ assert(home.includes('Five products. Two stay free.'));
 const workbench=fs.readFileSync(path.join(root,'app/index.html'),'utf8');
 for(const id of ['recordSearch','collectionTags','acquiredOn','acquisitionSource'])assert(workbench.includes('id=\\\"'+id+'\\\"')||workbench.includes('id=\"'+id+'\"'),'workbench missing '+id);
 assert(workbench.includes("requestedTool==='collection'")||workbench.includes("includes(requestedTool)"));
+assert(workbench.includes("id=\\\"exportCsv\\\"")||workbench.includes('id="exportCsv"'));assert(workbench.includes("te-card-grader-collection.csv"));
 const slabApp=fs.readFileSync(path.join(root,'app/slab-studio.html'),'utf8');
 assert(slabApp.includes('Export PNG')&&slabApp.includes('Print label'));
 assert(fs.readFileSync(path.join(root,'products/slab-studio.html'),'utf8').includes('../app/slab-studio.html'));
