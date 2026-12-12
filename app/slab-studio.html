@@ -42,7 +42,7 @@ function draw(){
  roundRect(66,982,768,230,14,'#102a43','#f2bd4b');
  const title=[$('subject').value,$('year').value].filter(Boolean).join(' · ')||'Untitled card';
  ctx.fillStyle='#f2bd4b';ctx.font='bold 38px Georgia';ctx.fillText(fitText(title,680,'bold 38px Georgia'),96,1038);
- ctx.fillStyle='#fff4d8';ctx.font='26px Arial';ctx.fillText(fitText([$ ('manufacturer').value,$('setName').value,$('cardNumber').value].filter(Boolean).join(' · ')||'Set and card details not entered',680,'26px Arial'),96,1086);
+ ctx.fillStyle='#fff4d8';ctx.font='26px Arial';ctx.fillText(fitText([$('manufacturer').value,$('setName').value,$('cardNumber').value].filter(Boolean).join(' · ')||'Set and card details not entered',680,'26px Arial'),96,1086);
  ctx.fillStyle='#f2bd4b';ctx.font='bold 23px Arial';ctx.fillText(fitText($('assessment').value,680,'bold 23px Arial'),96,1140);
  ctx.fillStyle='#fff4d8';ctx.font='21px Arial';ctx.fillText(fitText(['Centering: '+($('centering').value||'Not recorded'),$('notes').value].filter(Boolean).join(' · '),680,'21px Arial'),96,1180);
  ctx.fillStyle='#6b6b64';ctx.font='16px monospace';ctx.textAlign='center';ctx.fillText('T&E PERSONAL RECORD · NOT A GRADING CERTIFICATE',450,1238);ctx.textAlign='left';
