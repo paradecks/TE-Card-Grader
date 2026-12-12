@@ -1,6 +1,6 @@
 # T&E Card Grader API
 
-Optional FastAPI visual-inspection service. Images are decoded, resized and re-encoded in memory only; this service does not persist photos or reports.
+Optional FastAPI visual-inspection service. Images are decoded, resized and re-encoded by the handler; the multipart framework may temporarily spool request bodies. The Docker Compose configuration mounts /tmp as ephemeral tmpfs. The service does not save photos or reports to application storage or a database.
 
 ## Local setup
 - Python 3.12+
