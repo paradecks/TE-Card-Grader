@@ -9,7 +9,7 @@ T&E Card Grader is an independent hobby project rebuilt from the original center
 1. **Centering Scanner — Free:** eight-point manual border measurements and transparent ratios.
 2. **Report Studio — Free:** personal card reports with photos, centering and collector-entered observations.
 3. **AI Card Inspector — Premium, planned:** opt-in visual inspection with evidence, confidence and human review. API foundation exists but is disabled.
-4. **Slab & Label Studio — Premium, in development:** personal slab-inspired labels and keepsake exports.
+4. **Slab & Label Studio — Premium, in development:** personal slab-inspired labels and keepsake exports. A local PNG/print prototype is available at app/slab-studio.html.
 5. **Collection Manager — Premium, in development:** advanced collection organization. Local records and JSON portability are already part of the workbench.
 
 See [the product catalog](products/index.html) and [pricing proposal](pricing.html). Pricing figures are planning proposals only; no checkout or billing is connected.
