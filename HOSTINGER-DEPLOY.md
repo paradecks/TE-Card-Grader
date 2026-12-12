@@ -1,35 +1,40 @@
 # Hostinger deployment — T&E Card Grader
 
 ## Current architecture
-- Static marketing site at the repository root.
-- Collector workbench prototype at /app/.
-- Shared marketing styles at /assets/site.css.
-- Product pages at /products/.
-- No Node build, database, server runtime or environment secrets are required for the current static site.
+- Static marketing site at repository root.
+- Local-first collector workbench at /app/.
+- Optional FastAPI visual-inspection service in /api/.
+- Docker Compose binds the API only to host loopback on 127.0.0.1:8000.
+- Nginx location template: deploy/nginx-api-location.conf.
+- AI is disabled by default. No key or model is committed.
 
-## Deploy to a subdomain
+## Static site deployment
 1. Create the intended subdomain in Hostinger hPanel and note its document root.
-2. Clone or download the launch/sports-flagship-site branch from this repository.
-3. Upload the repository contents into the subdomain document root, preserving assets/, products/ and app/.
-4. Set the document root default page to index.html if needed.
-5. Test the homepage, product pages, pricing page and /app/ on desktop and mobile.
-6. Confirm HTTPS is active before sharing the subdomain publicly.
+2. Deploy the launch/sports-flagship-site branch from GitHub.
+3. Upload repository-root static files while preserving assets/, products/ and app/.
+4. Test the homepage, product pages, pricing page and /app/ on desktop and mobile.
+5. Confirm HTTPS before sharing the site publicly.
 
-## Important current limitations
-- The existing workbench is a browser-only prototype with manual centering and user-entered condition observations.
-- AI image inspection is a planned feature, not implemented by this static release.
-- Checkout and subscriptions are not connected. Pricing page amounts are proposed launch prices only.
-- No image is sent to an AI provider by the current prototype.
-- Do not claim AI grading is live until the backend, provider, privacy controls, costs and tests are in place.
+## Optional API deployment on a Hostinger VPS
+1. Install Docker Engine and the Docker Compose plugin on the VPS.
+2. Clone the repository outside the public web root.
+3. Copy api/.env.example to a protected root-level .env file; set permissions to 600.
+4. Set AI_ANALYSIS_ENABLED=false initially. Keep OPENAI_API_KEY and OPENAI_MODEL blank until a model is selected and reviewed.
+5. Run docker compose up -d --build. The API is bound to 127.0.0.1:8000, not exposed to the public internet.
+6. Add deploy/nginx-api-location.conf inside the subdomain's HTTPS server block, test Nginx configuration, then reload Nginx.
+7. Verify /api/health through the HTTPS subdomain. It should report AI disabled until deliberately configured.
+8. Do not enable AI until authentication, production rate limiting, privacy/terms, provider retention review, model selection, costs and representative tests are complete.
 
-## Planned engineering milestones
-1. Build a shared, versioned card record schema and persist scanner measurements with the report.
-2. Add image-quality checks and transparent geometric measurements; keep perspective limitations visible.
-3. Add an opt-in server-side AI analysis endpoint with provider abstraction, secrets stored only in Hostinger environment variables, consent and retention controls.
-4. Structure AI output as evidence-linked observations, confidence, uncertainty and human confirmation—not an official grade.
-5. Produce a detailed report with image evidence, centering, corners, edges, surface, defects, limitations and provenance.
-6. Add account/billing only after a provider and unit economics are validated.
-7. Publish the centering scanner and portable data tools with an explicit license after source/IP review.
+## Current limitations and safeguards
+- Centering remains manual/eight-point image-plane marking; no automatic card-edge detection or perspective correction.
+- AI is a server-side foundation, not a live grading service. It requires explicit per-request consent and is disabled by default.
+- Images are transmitted to the configured AI provider only after consent. The API does not persist uploads; provider processing/retention is governed by provider terms and account controls.
+- AI output is a visual hypothesis with confidence and mandatory human review. It does not authenticate, issue or predict professional grades, or value cards.
+- Checkout and subscriptions are not connected. Displayed prices are proposals only.
+- The repository's public visibility does not grant reuse rights. No open-source license has been selected.
+
+## Before production
+Add production-grade authentication, rate limiting at the reverse proxy, abuse monitoring, backups and a reviewed privacy/terms policy. Run manual browser/device tests and a human-reviewed evaluation set across lighting, sleeves, foil, surface types and camera angles. Verify mobile layout, print output, export/import and Hostinger HTTPS routing.
 
 ## Provenance
 Creator attribution: Timothy James Hair (founder declaration). Original supplied source archives remain historical source material and must not be overwritten. This project is not affiliated with sports leagues, teams, card manufacturers or grading companies.
