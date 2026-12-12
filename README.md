@@ -35,7 +35,8 @@ The api/ folder contains a FastAPI service using the OpenAI Responses API and st
 - Sports flagship page: products/sports-workbench.html
 - Product detail pages: products/
 - Proposed pricing: pricing.html
-- Hostinger deployment: HOSTINGER-DEPLOY.md
+- Hostinger deployment: HOSTINGER-DEPLOY.md and HOSTINGER-OWNER-CHECKLIST.md
+- Launch gates: docs/LAUNCH-READINESS.md
 
 ## Limitations
 Centering measurements depend on manual point placement and image-plane geometry; perspective is not corrected. A centering ratio is not a complete card grade. Condition observations are collector-entered or AI-assisted hypotheses requiring human confirmation. No authentication, third-party grade prediction or market value is provided.
