@@ -43,6 +43,7 @@
         backImage:clean(r.evidence?.backImage),
         photoNotes:clean(r.evidence?.photoNotes)
       },
+      collection:{tags:Array.isArray(r.collection?.tags)?r.collection.tags.map(clean).filter(Boolean):[],acquiredOn:clean(r.collection?.acquiredOn),source:clean(r.collection?.source)},
       aiAnalysis:r.aiAnalysis&&typeof r.aiAnalysis==='object'?r.aiAnalysis:null,
       provenance:{
         source:clean(r.provenance?.source)||'user-entered',
