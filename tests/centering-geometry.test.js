@@ -20,6 +20,6 @@ degenerate[1]={x:0,y:0};degenerate[2]={x:100,y:100};degenerate[3]={x:0,y:100};
 assert.throws(()=>calculate(degenerate),/zero length/);
 assert.throws(()=>calculate([]),/eight points/);
 assert.throws(()=>calculate([{x:0,y:0}]),/eight points/);
-assert.throws(()=>calculate(Array.from({length:8},()=>({x:0,y:0}))),/valid border/);
+assert.throws(()=>calculate(Array.from({length:8},()=>({x:0,y:0}))),/zero length/);
 assert.throws(()=>calculate(Array.from({length:8},()=>({x:NaN,y:0}))),/finite/);
 console.log('centering geometry fixture tests passed');
