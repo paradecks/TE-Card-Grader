@@ -12,3 +12,6 @@ AI is disabled by default. OPENAI_API_KEY and OPENAI_MODEL are server-only envir
 Before public enablement: select a model and measure cost on representative cards; review provider data terms; add authentication and production rate limiting; test corrupt/oversized/adversarial uploads; validate HTTPS proxy routing; run a human-reviewed evaluation set; publish privacy, terms and AI disclosures. Keep AI disabled until complete.
 
 AI outputs are visible observations with evidence location, confidence, severity and human-review flags. It must not authenticate, claim exact variants without evidence, predict third-party grades, invent market value or issue a professional grade. Geometric centering remains separate from visual impressions.
+
+
+The Hostinger deployment includes a shared Nginx request-rate and connection limit (`deploy/nginx-rate-limit-http.conf` plus directives in `deploy/nginx-api-location.conf`). These are baseline controls, not a substitute for authentication, monitoring or a managed abuse-prevention system.
