@@ -23,6 +23,8 @@ jobs:
         run: node tests/record-schema.test.js
       - name: Test centering geometry fixtures
         run: node tests/centering-geometry.test.js
+      - name: Test five-product catalog and pricing
+        run: node tests/product-catalog.test.js
       - name: Check embedded workbench script
         run: node tests/check-inline-script.js
       - uses: actions/setup-python@v5
