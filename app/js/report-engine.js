@@ -14,7 +14,8 @@
   const centering=[field('Left : Right',m.horizontal),field('Top : Bottom',m.vertical),
    field('Measurement method',m.method==='eight-point-image-plane'?'Eight-point image-plane marking':'Manual border entry'),
    field('Raw border values',[m.left,m.right,m.top,m.bottom].map(v=>v==null?'—':v).join(' / '))].join('');
-  const imageMarkup=[e.frontImage,e.backImage].map((src,n)=>/^data:image[/](png|jpeg|webp|gif);base64,/i.test(src||'')?'<figure><img class="report-evidence-img" alt="'+(n?'Back':'Front')+' card evidence" src="'+src+'"><figcaption>'+(n?'Back':'Front')+' image · local evidence</figcaption></figure>':'').join('');
+  const safeImage=src=>['data:image/png;base64,','data:image/jpeg;base64,','data:image/webp;base64,','data:image/gif;base64,'].some(prefix=>String(src||'').startsWith(prefix));
+  const imageMarkup=[e.frontImage,e.backImage].map((src,n)=>safeImage(src)?'<figure><img class="report-evidence-img" alt="'+(n?'Back':'Front')+' card evidence" src="'+src+'"><figcaption>'+(n?'Back':'Front')+' image · local evidence</figcaption></figure>':'').join('');
   const evidence=field('Front image',e.frontImage?'Attached in local record':'Not attached')+field('Back image',e.backImage?'Attached in local record':'Not attached')+field('Photo notes',e.photoNotes)+imageMarkup;
   const ai=r.aiAnalysis?'<p>AI observations are stored separately and must be reviewed by the collector.</p>':'<p>No AI analysis is attached to this record. Visual observations remain collector-entered.</p>';
   return '<article class="te-report"><p class="report-kicker">T&amp;E · PERSONAL COLLECTOR INSPECTION</p><h2>'+esc(title)+'</h2><p class="report-disclaimer">Personal documentation only — not authentication, a professional grade, or a prediction of any grading company result.</p>'+
