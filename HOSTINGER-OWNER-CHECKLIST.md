@@ -6,7 +6,7 @@ This project is prepared for GitHub-first deployment. No App Builder is involved
 
 - Static product website and workbench under the repository root.
 - Optional FastAPI AI service in `api/`.
-- Docker Compose service with API port bound to `127.0.0.1:8000`.
+- Docker Compose API service with a non-root runtime, read-only filesystem, tmpfs, resource caps, healthcheck and port bound to `127.0.0.1:8000`.
 - Nginx HTTPS reverse-proxy location in `deploy/nginx-api-location.conf`.
 - Baseline HTTPS security headers in `deploy/nginx-security-headers.conf`.
 - Nginx shared rate/connection zones in `deploy/nginx-rate-limit-http.conf`.
