@@ -3,7 +3,7 @@ services:
     build: ./api
     restart: unless-stopped
     env_file: [.env]
-    expose: ["8000"]
+    ports:\n      - "127.0.0.1:8000:8000"
     networks: [card-grader-private]
     security_opt: [no-new-privileges:true]
     read_only: true
