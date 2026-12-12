@@ -122,3 +122,18 @@ The original mobile file includes a reference to a Collectors Cove verification 
 - [ ] License selected and added.
 - [ ] README and landing page match actual functionality.
 - [ ] Version tagged and release notes published.
+
+
+## Planned launch pricing and platform access
+
+The following launch pricing is the current storefront plan; it is not a live checkout offer until payment links and fulfillment are configured and tested.
+
+| Product | Planned price | Access |
+|---|---:|---|
+| Centering Scanner | Free | Local-first browser workbench |
+| Report Studio | Free | Personal reports and local records |
+| AI Card Inspector | $2.49 per report | One assisted inspection report |
+| Slab & Label Studio | $9.99 one-time | One purchase unlocks supported web, desktop, and mobile editions |
+| Collection Manager | $7.99/month or $79.99/year | Expanded card history, linked records, and detailed reports |
+
+The free scanner and Report Studio remain available without an account. AI-assisted output is informational only and must not be presented as authentication, an official grade, or a guaranteed grading prediction. Paid checkout is not enabled by this pricing display alone.

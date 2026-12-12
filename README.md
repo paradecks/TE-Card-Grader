@@ -56,6 +56,10 @@ The original archive was inventoried and documented in [docs/ORIGINAL-SOURCE.md]
 
 The project is intended for an open-source hobbyist release. A license has not yet been selected. Until a license file is added, all rights remain reserved; public repository visibility alone does not grant permission to redistribute or relicense the source.
 
+## Collector theme and pricing
+
+The collector-facing design system uses burnt orange (#D97732), deep teal (#164E50), warm brown (#65432F), vintage cream (#F5EBD7), and readable Inter / Barlow Condensed typography. The planned product pricing is maintained in PRODUCT.md and the T&E Hobby Tools storefront repository. Pricing is not a live checkout offer until payments and license fulfillment are configured and tested.
+
 ## Project links
 
 - [Product landing page](index.html)
