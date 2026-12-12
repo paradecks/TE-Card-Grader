@@ -4,7 +4,7 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function section(title,body){return '<section class="report-section"><h3>'+esc(title)+'</h3>'+body+'</section>'}
  function render(record){
-  const r=record||{},i=r.identity||{},c=r.condition||{},m=r.centering||{},e=r.evidence||{};
+  const r=record||{},i=r.identity||{},c=r.condition||{},m=r.centering||{},e=r.evidence||{},collection=r.collection||{};
   const title=[i.year,i.manufacturer,i.subject,i.cardNumber].filter(Boolean).join(' · ')||'Untitled card';
   const field=(label,value)=>'<div><b>'+esc(label)+'</b><span>'+esc(value||'Not assessed')+'</span></div>';
   const sports=r.editionData?.sports||{};
@@ -27,7 +27,8 @@
    section('04 · Image evidence','<div class="report-fields">'+evidence+'</div>')+
    section('05 · Automated analysis status',ai)+
    section('06 · Method, confidence & limitations','<p>Only values explicitly marked as measurements are calculated. Condition labels are personal observations. No automated defect detection, card authentication, market valuation, or third-party grade prediction is claimed. Review the card under suitable lighting and confirm every observation yourself.</p>')+
-   section('07 · Record provenance','<div class="report-fields">'+field('Created',r.provenance?.createdAt||r.created)+field('Updated',r.provenance?.updatedAt)+field('Source',r.provenance?.source||'user-entered')+'</div>')+'</article>';
+   section('07 · Record provenance','<div class="report-fields">'+field('Created',r.provenance?.createdAt||r.created)+field('Updated',r.provenance?.updatedAt)+field('Source',r.provenance?.source||'user-entered')+'</div>')+
+   section('08 · Collection details','<div class="report-fields">'+field('Tags',(collection.tags||[]).join(', '))+field('Acquired on',collection.acquiredOn)+field('Acquisition source',collection.source)+'</div>')+'</article>';
  }
  root.TECardReport={render};
 })(window);
