@@ -1,10 +1,21 @@
 # T&E Card Grader
 
-**A collector-first toolkit for card centering, condition notes, detailed personal reports and portable card records.**
+**Five collector products. Two free for the hobby. Three optional premium tools.**
 
-T&E Card Grader is an independent hobby project rebuilt from the original centering scanner, report creator and mobile grading prototypes. The Sports Workbench is the first flagship edition. Separate Marvel and Pokémon editions are planned on a shared record engine.
+T&E Card Grader is an independent hobby project rebuilt from the original centering scanner, report creator and mobile grading prototypes. The Sports edition is first, with separate Pokémon and Marvel editions planned on a shared local-first engine.
+
+## The five products
+
+1. **Centering Scanner — Free:** eight-point manual border measurements and transparent ratios.
+2. **Report Studio — Free:** personal card reports with photos, centering and collector-entered observations.
+3. **AI Card Inspector — Premium, planned:** opt-in visual inspection with evidence, confidence and human review. API foundation exists but is disabled.
+4. **Slab & Label Studio — Premium, in development:** personal slab-inspired labels and keepsake exports.
+5. **Collection Manager — Premium, in development:** advanced collection organization. Local records and JSON portability are already part of the workbench.
+
+See [the product catalog](products/index.html) and [pricing proposal](pricing.html). Pricing figures are planning proposals only; no checkout or billing is connected.
 
 ## Current workbench
+
 Open app/index.html in a modern browser or serve the repository root and visit /app/.
 
 - Eight-point image-plane centering workflow and numeric fallback.
@@ -15,13 +26,15 @@ Open app/index.html in a modern browser or serve the repository root and visit /
 - Optional AI analysis UI requiring explicit per-request consent; it activates only when the optional backend is deployed and enabled.
 
 ## Optional AI API
+
 The api/ folder contains a FastAPI service using the OpenAI Responses API and structured output. It is disabled by default, requires server-side environment variables and explicit consent, and does not persist uploaded images. It is not a professional grading/authentication service. See docs/AI-INSPECTION-ARCHITECTURE.md.
 
 ## Product and deployment
-- Product landing page: index.html
-- Sports Workbench: products/sports-workbench.html
-- Free Centering Scanner: products/centering-scanner.html
-- Proposed pricing: pricing.html (no checkout connected)
+- Homepage: index.html
+- Five-product catalog: products/index.html
+- Sports flagship page: products/sports-workbench.html
+- Product detail pages: products/
+- Proposed pricing: pricing.html
 - Hostinger deployment: HOSTINGER-DEPLOY.md
 
 ## Limitations
