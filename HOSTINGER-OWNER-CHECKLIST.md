@@ -33,7 +33,7 @@ This project is prepared for GitHub-first deployment. No App Builder is involved
 3. Create the subdomain and document root; verify DNS and HTTPS.
 4. Deploy the static site from the approved GitHub branch.
 5. Deploy the optional API container with `AI_ANALYSIS_ENABLED=false`.
-6. Add the Nginx location and verify `/api/health` through HTTPS.
+6. Add `deploy/nginx-security-headers.conf` and `deploy/nginx-api-location.conf` to the HTTPS virtual host, validate Nginx, reload it and verify `/api/health` through HTTPS.
 7. Test the free tools first. Keep AI disabled until the separate security and privacy gates pass.
 
 ## Do not send in chat
