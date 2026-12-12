@@ -12,7 +12,7 @@ Open [app/index.html](app/index.html) in a modern browser, or serve the reposito
 
 The current local-first prototype includes:
 
-- **Centering Scanner:** upload a card image for an in-browser preview; enter left/right and top/bottom border measurements; see the resulting side-to-side ratios update live.
+- **Centering Scanner:** upload a card image, mark four outside card corners and four inside image-window corners, calculate horizontal/vertical border shares, or enter measurements manually. The image remains in the browser.
 - **Report Studio:** enter card identity, personal assessment, corners/edges/surface observations, review date, and notes; attach centering values; print a report.
 - **Collection:** save records in browser local storage, load or delete records, export a JSON backup, and import a JSON backup.
 - **Privacy:** card images are read locally by the browser. No account, backend, analytics, or image upload is required.
