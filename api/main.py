@@ -1,6 +1,6 @@
 """Opt-in T&E visual inspection API. Uploads are not persisted to application storage."""
 from __future__ import annotations
-import base64, io, json, os, time
+import base64, io, json, os, time, warnings
 from collections import defaultdict, deque
 from typing import Any
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
@@ -9,6 +9,8 @@ from openai import OpenAI
 
 MAX_BYTES=int(os.getenv("MAX_IMAGE_BYTES","8388608"))
 MAX_EDGE=int(os.getenv("MAX_IMAGE_EDGE","2000"))
+MAX_PIXELS=int(os.getenv("MAX_IMAGE_PIXELS","25000000"))
+Image.MAX_IMAGE_PIXELS=MAX_PIXELS
 WINDOW=int(os.getenv("AI_RATE_LIMIT_WINDOW_SECONDS","900"))
 LIMIT=int(os.getenv("AI_RATE_LIMIT_COUNT","3"))
 hits:dict[str,deque[float]]=defaultdict(deque)
@@ -58,11 +60,17 @@ async def encode_image(file:UploadFile|None)->str|None:
  raw=await file.read(MAX_BYTES+1)
  if not raw or len(raw)>MAX_BYTES:raise HTTPException(413,"Image is empty or exceeds the configured size limit.")
  try:
-  with Image.open(io.BytesIO(raw)) as im:im.verify()
-  with Image.open(io.BytesIO(raw)) as im:
-   im=im.convert("RGB");im.thumbnail((MAX_EDGE,MAX_EDGE))
-   out=io.BytesIO();im.save(out,format="JPEG",quality=88,optimize=True)
- except (UnidentifiedImageError,OSError,ValueError):
+  with warnings.catch_warnings():
+   warnings.simplefilter("error",Image.DecompressionBombWarning)
+   with Image.open(io.BytesIO(raw)) as im:
+    if im.width*im.height>MAX_PIXELS:raise HTTPException(413,"Image dimensions exceed the configured pixel limit.")
+    im.verify()
+   with Image.open(io.BytesIO(raw)) as im:
+    if im.width*im.height>MAX_PIXELS:raise HTTPException(413,"Image dimensions exceed the configured pixel limit.")
+    im=im.convert("RGB");im.thumbnail((MAX_EDGE,MAX_EDGE))
+    out=io.BytesIO();im.save(out,format="JPEG",quality=88,optimize=True)
+ except HTTPException:raise
+ except (UnidentifiedImageError,Image.DecompressionBombError,Image.DecompressionBombWarning,OSError,ValueError):
   raise HTTPException(400,"The uploaded file is not a readable image.")
  return "data:image/jpeg;base64,"+base64.b64encode(out.getvalue()).decode("ascii")
 
