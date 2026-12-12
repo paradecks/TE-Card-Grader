@@ -122,3 +122,8 @@ The original mobile file includes a reference to a Collectors Cove verification 
 - [ ] License selected and added.
 - [ ] README and landing page match actual functionality.
 - [ ] Version tagged and release notes published.
+
+
+## Combined revival direction
+
+The product family now treats the newer eight-point local PWA centering scanner as the preferred manual measurement workflow to integrate with the existing Report Studio and Collection prototype. Preserve the legacy standalone centering page, High Value Report Builder, and Mobile Grading application as original source references. See [docs/REVIVAL-PLAN.md](docs/REVIVAL-PLAN.md) for the staged work, validation gates, commercial options, and non-goals.
