@@ -70,7 +70,9 @@ async def encode_image(file:UploadFile|None)->str|None:
     im=im.convert("RGB");im.thumbnail((MAX_EDGE,MAX_EDGE))
     out=io.BytesIO();im.save(out,format="JPEG",quality=88,optimize=True)
  except HTTPException:raise
- except (UnidentifiedImageError,Image.DecompressionBombError,Image.DecompressionBombWarning,OSError,ValueError):
+ except (Image.DecompressionBombError,Image.DecompressionBombWarning):
+  raise HTTPException(413,"Image dimensions exceed the configured pixel limit.")
+ except (UnidentifiedImageError,OSError,ValueError):
   raise HTTPException(400,"The uploaded file is not a readable image.")
  return "data:image/jpeg;base64,"+base64.b64encode(out.getvalue()).decode("ascii")
 
