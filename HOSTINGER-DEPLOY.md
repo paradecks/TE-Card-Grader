@@ -4,7 +4,7 @@
 - Static marketing site at repository root.
 - Local-first collector workbench at /app/.
 - Optional FastAPI visual-inspection service in /api/.
-- Docker Compose binds the API only to host loopback on 127.0.0.1:8000.
+- Docker Compose runs the API as a non-root user, with a read-only root filesystem, ephemeral tmpfs, resource limits and healthcheck; it binds only to host loopback on 127.0.0.1:8000.
 - Nginx snippets: deploy/nginx-rate-limit-http.conf (http context), deploy/nginx-api-location.conf (server/location), and deploy/nginx-security-headers.conf (HTTPS server).
 - AI is disabled by default. No key or model is committed.
 
