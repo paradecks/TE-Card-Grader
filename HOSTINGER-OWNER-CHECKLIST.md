@@ -31,7 +31,7 @@ This project is prepared for GitHub-first deployment. No App Builder is involved
 
 ## First server session
 
-1. Run `sudo bash deploy/hostinger-preflight.sh` from a cloned copy of the repository. It reports OS, resources, container names/ports and web-server status without printing environment secrets. Review the output before sharing it. This verifies the current VPS operating system, Docker/Compose versions, Nginx/Apache setup, ports, disk/RAM and current deployments.
+1. From an SSH session, clone the launch branch and run the read-only preflight:\n   `git clone --branch launch/sports-flagship-site https://github.com/paradecks/TE-Card-Grader.git`\n   `cd TE-Card-Grader`\n   `sudo bash deploy/hostinger-preflight.sh`\n   It reports OS, resources, container names/ports and web-server status without printing environment secrets. Review the output before sharing it. This verifies the current VPS operating system, Docker/Compose versions, Nginx/Apache setup, ports, disk/RAM and current deployments.
 2. Choose an isolated project directory and Docker network. Never overwrite the THEORY stack or its data.
 3. Create the subdomain and document root; verify DNS and HTTPS.
 4. Deploy the static site from the approved GitHub branch.
