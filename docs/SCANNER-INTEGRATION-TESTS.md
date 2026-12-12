@@ -13,7 +13,7 @@ Numeric measurement entry remains available. The uploaded image is read as a bro
 
 ## Calculation
 
-For each border, the implementation measures the Euclidean distance between the midpoint of the corresponding outer edge and the midpoint of the corresponding inner edge.
+For each border, the implementation measures the perpendicular distance from the midpoint of the corresponding inner edge to the line defined by the corresponding outer edge. This avoids mixing horizontal border width with vertical offset (and vice versa).
 
 - Horizontal share: left / (left + right), right / (left + right)
 - Vertical share: top / (top + bottom), bottom / (top + bottom)

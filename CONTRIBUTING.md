@@ -1,36 +1,29 @@
-# Contributing
+# Contributing to T&E Card Grader
 
-Thanks for helping make T&E Card Grader useful to collectors and hobbyists.
+Thanks for caring about the hobby. The goal is to make useful, transparent tools available to collectors.
 
-## Before changing code
+## Current contribution status
 
-- Read [PRODUCT.md](PRODUCT.md) and [docs/ORIGINAL-SOURCE.md](docs/ORIGINAL-SOURCE.md).
-- Preserve the original source baseline.
-- Do not change measurement formulas or thresholds without documenting the rationale and adding tests.
-- Keep the distinction between measured, manually entered, estimated, and imported values visible.
+Issues, bug reports, measurement examples and product feedback are welcome. The owner has not yet selected a source license or contribution terms. Until those are published, please do not assume that repository visibility grants permission to reuse or redistribute the source. Code contributions may be held for review until a clear license and contributor policy are in place.
 
-## Good first contributions
+## Helpful feedback
 
-- Browser compatibility and accessibility fixes.
-- Clearer measurement instructions.
-- Unit tests for centering calculations.
-- Report layout and print improvements.
-- Documentation, sample cards, and reproducible bug reports.
-- Export/import reliability and privacy improvements.
+- Describe the browser, device and screen size.
+- Include the steps needed to reproduce a bug.
+- For centering, include a sample geometry fixture with known outer/inner border dimensions where possible.
+- Explain whether a finding is a measured value, a personal observation or an estimate.
+- Do not upload private collection information or images you do not have rights to share.
+- Do not post API keys, passwords, account identifiers or private customer data.
 
-## Pull requests
+## Product principles
 
-Please include:
-- What changed and why.
-- Steps to reproduce or test the change.
-- Before/after screenshots for visible UI changes.
-- Test cases for changes to calculations.
-- Any new external network requests, permissions, or data storage behavior.
+- Local-first by default.
+- Exportable personal records.
+- Transparent measurement methods and limitations.
+- AI observations are evidence-linked estimates, never authentication or professional grades.
+- No unlicensed logos, artwork, card databases or third-party brand claims.
+- Preserve original historical source files.
 
-## Privacy and safety
+## Before submitting code
 
-Never commit private cardholder information, account credentials, API keys, or personal image collections. Use synthetic/sample data in tests and screenshots.
-
-## Scope
-
-This is an independent hobby tool. Avoid language that implies official grading, authentication, endorsement, or affiliation with grading companies.
+Please open an issue first to discuss scope. Do not add third-party dependencies, external tracking, analytics, remote assets or network transmission without explaining why. Tests should cover the change and documentation should state any limitations.
