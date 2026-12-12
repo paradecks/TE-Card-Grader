@@ -82,7 +82,8 @@ async def analyze(request:Request,consent_to_external_processing:str=Form(...),
   raise HTTPException(503,"AI analysis is not enabled on this deployment.")
  key,model=os.getenv("OPENAI_API_KEY"),os.getenv("OPENAI_MODEL")
  if not key or not model:raise HTTPException(503,"AI provider is not configured.")
- rate_limit(request.client.host if request.client else "unknown")
+ client_ip=request.headers.get("x-real-ip") or (request.client.host if request.client else "unknown")
+ rate_limit(client_ip)
  front,back=await encode_image(front_image),await encode_image(back_image)
  if not front and not back:raise HTTPException(400,"Upload at least one card image.")
  content=[{"type":"input_text","text":"Inspect cautiously. Collector context (unverified): "+card_context[:1000]}]
