@@ -51,7 +51,7 @@ Original project creator attribution: **Timothy James Hair**, as declared by the
 - Do not overwrite original formulas or behavior.
 
 ### Stage 1 — Verify
-- Verify the eight-point midpoint-distance measurement geometry.
+- Verify the eight-point perpendicular edge-distance measurement geometry.
 - Test known 50/50, 60/40, zero-width, and asymmetric border cases.
 - Validate point order, malformed quadrilaterals, perspective, image rotation and large images.
 - Review local storage, import parsing, generated identifiers, QR-like graphics and outbound network behavior.
