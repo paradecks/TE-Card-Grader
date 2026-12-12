@@ -17,6 +17,9 @@ for(const [name,file] of products){
  assert(detail.includes('<title>')&&detail.includes(name),'detail page title missing '+name);
 }
 assert(home.includes('Five products. Two stay free.'));
+const workbench=fs.readFileSync(path.join(root,'app/index.html'),'utf8');
+for(const id of ['recordSearch','collectionTags','acquiredOn','acquisitionSource'])assert(workbench.includes('id=\\\"'+id+'\\\"')||workbench.includes('id=\"'+id+'\"'),'workbench missing '+id);
+assert(workbench.includes("requestedTool==='collection'")||workbench.includes("includes(requestedTool)"));
 const slabApp=fs.readFileSync(path.join(root,'app/slab-studio.html'),'utf8');
 assert(slabApp.includes('Export PNG')&&slabApp.includes('Print label'));
 assert(fs.readFileSync(path.join(root,'products/slab-studio.html'),'utf8').includes('../app/slab-studio.html'));
