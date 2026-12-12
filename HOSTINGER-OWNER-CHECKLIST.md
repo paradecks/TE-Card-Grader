@@ -8,6 +8,7 @@ This project is prepared for GitHub-first deployment. No App Builder is involved
 - Optional FastAPI AI service in `api/`.
 - Docker Compose service with API port bound to `127.0.0.1:8000`.
 - Nginx HTTPS reverse-proxy location in `deploy/nginx-api-location.conf`.
+- Baseline HTTPS security headers in `deploy/nginx-security-headers.conf`.
 - AI disabled by default; no provider secret or model ID is committed.
 
 ## Decisions/information needed before server setup
