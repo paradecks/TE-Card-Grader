@@ -18,4 +18,5 @@ Optional FastAPI visual-inspection service. Images are decoded, resized and re-e
 - Basic in-memory throttling is a development guard, not production abuse protection.
 - Add authentication, reverse-proxy rate limiting, monitoring and legal/privacy review before public enablement.
 - The response is a structured visual observation, never authentication, a professional grade, grade prediction or market valuation.
+- Container runs as a non-root user with a read-only root filesystem and ephemeral tmpfs for temporary request buffering.
 - Do not publish port 8000 directly; keep it behind the HTTPS reverse proxy/private Docker network.
