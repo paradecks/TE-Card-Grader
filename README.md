@@ -37,6 +37,8 @@ The api/ folder contains a FastAPI service using the OpenAI Responses API and st
 - Proposed pricing: pricing.html
 - Hostinger deployment: HOSTINGER-DEPLOY.md and HOSTINGER-OWNER-CHECKLIST.md
 - Launch gates: docs/LAUNCH-READINESS.md
+- Community beta roadmap: docs/COMMUNITY-BETA-ROADMAP.md
+- Contribution guidance: CONTRIBUTING.md
 
 ## Limitations
 Centering measurements depend on manual point placement and image-plane geometry; perspective is not corrected. A centering ratio is not a complete card grade. Condition observations are collector-entered or AI-assisted hypotheses requiring human confirmation. No authentication, third-party grade prediction or market value is provided.
