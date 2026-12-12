@@ -93,6 +93,13 @@ async def analyze(request:Request,consent_to_external_processing:str=Form(...),
    input=[{"role":"user","content":content}],
    text={"format":{"type":"json_schema","name":"card_visual_inspection","strict":True,"schema":SCHEMA}},
    store=False,max_output_tokens=1800)
+  if getattr(response,"status",None)!="completed":
+   raise HTTPException(502,"The AI provider did not complete the inspection. Please try again with clearer images.")
+  for item in (getattr(response,"output",None) or []):
+   if getattr(item,"type",None)=="message":
+    for part in (getattr(item,"content",None) or []):
+     if getattr(part,"type",None)=="refusal":
+      raise HTTPException(422,"The AI provider declined this inspection request.")
   if not response.output_text:raise HTTPException(502,"The provider returned no inspection result.")
   result=json.loads(response.output_text)
   result.update({"provider":"openai","model":model,"analyzed_at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
