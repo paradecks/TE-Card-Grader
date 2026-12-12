@@ -56,6 +56,10 @@ The original archive was inventoried and documented in [docs/ORIGINAL-SOURCE.md]
 
 The project is intended for an open-source hobbyist release. A license has not yet been selected. Until a license file is added, all rights remain reserved; public repository visibility alone does not grant permission to redistribute or relicense the source.
 
+## Future collector editions
+
+The product direction is a shared, local-first collector engine with distinct editions for sports cards, Marvel cards, and Pokémon cards. Each edition will have hobby-specific metadata, filters, and report styling while reusing the same centering, condition, collection, and export foundation. See [Collector Editions](docs/COLLECTOR-EDITIONS.md) for the proposed architecture and IP boundaries. These editions are planned concepts, not current released products or official partner products.
+
 ## Project links
 
 - [Product landing page](index.html)
