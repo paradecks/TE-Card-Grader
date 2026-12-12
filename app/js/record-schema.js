@@ -59,7 +59,7 @@
       edges:clean(r.edges??r.condition?.edges)||'Not assessed',
       surface:clean(r.surface??r.condition?.surface)||'Not assessed',
       notes:clean(r.notes??r.condition?.notes),
-      image:clean(r.image??r.evidence?.frontImage),
+      image:undefined,
       created:clean(r.created??r.provenance?.createdAt)||new Date().toISOString()
     };
   }
