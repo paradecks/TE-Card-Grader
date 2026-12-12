@@ -15,7 +15,7 @@ Give trading-card collectors and hobbyists an approachable way to inspect center
 
 1. Add a front and/or back card image.
 2. Enter identifying details such as player, year, set, card number, team, and division.
-3. Measure horizontal and vertical centering using marked points.
+3. Measure horizontal and vertical centering by marking the four outside card corners and four inside image-window corners; retain numeric entry as a fallback.
 4. Review the measurements and any tilt or alignment observations.
 5. Enter manual observations for corners, edges, and surface.
 6. Assemble a report with the images, notes, measurements, and user-entered grade.
@@ -115,10 +115,15 @@ The original mobile file includes a reference to a Collectors Cove verification 
 - [ ] Original files preserved unchanged.
 - [ ] Centering equations and thresholds documented.
 - [ ] Known-measurement test cases pass.
-- [ ] Scanner-to-report workflow verified.
+- [x] Scanner-to-report workflow implemented in the revival branch; manual browser/device verification remains pending.
 - [ ] Print/PDF output checked in common browsers.
 - [ ] JSON export/import round-trip verified.
 - [ ] Privacy and external network behavior documented.
 - [ ] License selected and added.
 - [ ] README and landing page match actual functionality.
 - [ ] Version tagged and release notes published.
+
+
+## Combined revival direction
+
+The product family now treats the newer eight-point local PWA centering scanner as the preferred manual measurement workflow to integrate with the existing Report Studio and Collection prototype. Preserve the legacy standalone centering page, High Value Report Builder, and Mobile Grading application as original source references. See [docs/REVIVAL-PLAN.md](docs/REVIVAL-PLAN.md) for the staged work, validation gates, commercial options, and non-goals.

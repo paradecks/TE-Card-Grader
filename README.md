@@ -12,7 +12,7 @@ Open [app/index.html](app/index.html) in a modern browser, or serve the reposito
 
 The current local-first prototype includes:
 
-- **Centering Scanner:** upload a card image for an in-browser preview; enter left/right and top/bottom border measurements; see the resulting side-to-side ratios update live.
+- **Centering Scanner:** upload a card image, mark four outside card corners and four inside image-window corners, calculate horizontal/vertical border shares, or enter measurements manually. The image remains in the browser.
 - **Report Studio:** enter card identity, personal assessment, corners/edges/surface observations, review date, and notes; attach centering values; print a report.
 - **Collection:** save records in browser local storage, load or delete records, export a JSON backup, and import a JSON backup.
 - **Privacy:** card images are read locally by the browser. No account, backend, analytics, or image upload is required.
@@ -56,6 +56,10 @@ The original archive was inventoried and documented in [docs/ORIGINAL-SOURCE.md]
 
 The project is intended for an open-source hobbyist release. A license has not yet been selected. Until a license file is added, all rights remain reserved; public repository visibility alone does not grant permission to redistribute or relicense the source.
 
+## Future collector editions
+
+The product direction is a shared, local-first collector engine with distinct editions for sports cards, Marvel cards, and Pokémon cards. Each edition will have hobby-specific metadata, filters, and report styling while reusing the same centering, condition, collection, and export foundation. See [Collector Editions](docs/COLLECTOR-EDITIONS.md) for the proposed architecture and IP boundaries. These editions are planned concepts, not current released products or official partner products.
+
 ## Project links
 
 - [Product landing page](index.html)
@@ -67,3 +71,12 @@ The project is intended for an open-source hobbyist release. A license has not y
 ## Disclaimer
 
 T&E Card Grader is an independent hobby project. It does not authenticate cards, provide professional grading, or guarantee a grade, sale price, or collectible value. Users are responsible for their measurements, records, and decisions.
+
+
+## T&E Hobby Tools umbrella
+
+This product is indexed by the umbrella repository [paradecks/Hobby-Tools](https://github.com/paradecks/Hobby-Tools). The product-specific repository remains the source of truth for the Card Grader workbench.
+
+## Revival work
+
+The combined revival roadmap is in [docs/REVIVAL-PLAN.md](docs/REVIVAL-PLAN.md), with the repository relationship in [docs/HOBBY-TOOLS-RELATIONSHIP.md](docs/HOBBY-TOOLS-RELATIONSHIP.md). The original owner-supplied ZIPs and extracted tools are preserved in the separate revival delivery package; future integration must not overwrite those originals.
