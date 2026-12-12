@@ -10,6 +10,7 @@ This project is prepared for GitHub-first deployment. No App Builder is involved
 - Nginx HTTPS reverse-proxy location in `deploy/nginx-api-location.conf`.
 - Baseline HTTPS security headers in `deploy/nginx-security-headers.conf`.
 - AI disabled by default; no provider secret or model ID is committed.
+- API container uses read-only root filesystem and ephemeral tmpfs for temporary request buffers.
 
 ## Decisions/information needed before server setup
 
