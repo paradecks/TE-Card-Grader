@@ -9,6 +9,7 @@ The browser workbench uses a versioned, local-first record contract. The v2 cont
 - `centering`: four border values, derived ratios, method and measurement timestamp.
 - `evidence`: front/back image data and photo notes.
 - `aiAnalysis`: optional provider-attributed, evidence-linked visual inspection, populated only after explicit consent and successful server-side analysis.
+- `collection`: local tags, acquisition date and acquisition source.
 - `provenance`: source, created/updated timestamps and software attribution.
 - `editionData`: namespaced fields for sports, Marvel, Pokémon or other collector categories.
 
