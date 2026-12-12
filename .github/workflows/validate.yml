@@ -32,3 +32,7 @@ jobs:
           python-version: '3.12'
       - name: Compile API service
         run: python -m py_compile api/main.py
+      - name: Validate Docker Compose configuration
+        run: touch .env && docker compose config --quiet
+      - name: Build API container
+        run: docker build --tag te-card-grader-api:ci ./api
