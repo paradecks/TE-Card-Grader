@@ -1,0 +1,48 @@
+name: Deploy T&E Card Grader
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout production revision
+        uses: actions/checkout@v4
+
+      - name: Validate production scanner source
+        shell: bash
+        run: |
+          test -f app/index.html
+          grep -Fq '0 of 8 points selected' app/index.html
+          grep -Fq 'Mark the four outside card corners' app/index.html
+
+      - name: Configure SSH
+        shell: bash
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Stage application archive
+        shell: bash
+        run: tar -czf /tmp/cards-app.tgz -C app .
+
+      - name: Upload and atomically publish app directory
+        shell: bash
+        env:
+          SSH_OPTS: -i ~/.ssh/deploy_key -o BatchMode=yes
+        run: |
+          scp $SSH_OPTS /tmp/cards-app.tgz "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/tmp/cards-app-${GITHUB_SHA}.tgz"
+          ssh $SSH_OPTS "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" "mkdir -p '${{ secrets.DEPLOY_PATH }}/.releases/${GITHUB_SHA}' && tar -xzf '/tmp/cards-app-${GITHUB_SHA}.tgz' -C '${{ secrets.DEPLOY_PATH }}/.releases/${GITHUB_SHA}' && test -f '${{ secrets.DEPLOY_PATH }}/.releases/${GITHUB_SHA}/index.html' && grep -Fq '0 of 8 points selected' '${{ secrets.DEPLOY_PATH }}/.releases/${GITHUB_SHA}/index.html' && cp -a '${{ secrets.DEPLOY_PATH }}/app' '${{ secrets.DEPLOY_PATH }}/.backup-${GITHUB_SHA}' && cp -a '${{ secrets.DEPLOY_PATH }}/.releases/${GITHUB_SHA}/.' '${{ secrets.DEPLOY_PATH }}/app/' && rm -f '/tmp/cards-app-${GITHUB_SHA}.tgz'"
+
+      - name: Verify live revision
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location https://cards.creativeentire.store/app/ | grep -Fq '0 of 8 points selected'
+          curl --fail --silent --show-error --location https://cards.creativeentire.store/app/ | grep -Fq 'Mark the four outside card corners'
