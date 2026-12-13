@@ -16,6 +16,25 @@ main{padding:35px 0 70px}.intro{display:flex;justify-content:space-between;align
 footer{background:var(--navy);color:#c9d0c9;padding:25px 0;font-size:11px}.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 @media(max-width:780px){.grid{grid-template-columns:1fr}.intro{display:block}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:17px}.nav small{display:none}}
 @media print{header,.top,.tabs,.no-print,footer{display:none!important}body{background:white}.panel{box-shadow:none;border:1px solid #aaa;break-inside:avoid}.grid{grid-template-columns:1fr 1fr}main{padding:0}.intro{margin:0}}
+
+/* Visual-only scanner artwork refresh — measurement and storage logic remain unchanged. */
+.preview {
+  border: 1px solid #cdbb94;
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 50% 48%, rgba(198,161,91,.20), transparent 58%), repeating-linear-gradient(135deg,#f0e6cf 0 12px,#f8f1e2 12px 24px);
+}
+.preview:before { content:""; position:absolute; inset:12px; border:1px solid rgba(22,78,80,.20); pointer-events:none; }
+.preview:after { content:"T&E  /  FIELD OF VIEW"; position:absolute; top:17px; left:20px; color:#715c49; font:9px 'IBM Plex Mono',monospace; letter-spacing:.14em; pointer-events:none; }
+.preview img { position:relative; z-index:1; padding:14px; filter:drop-shadow(0 10px 12px rgba(48,37,31,.22)); }
+.guide { inset:9% 10%; z-index:2; border:1px solid rgba(217,119,50,.82); box-shadow:0 0 0 1px rgba(255,250,240,.65), inset 0 0 0 1px rgba(255,250,240,.28); }
+.guide:before { width:1px; background:linear-gradient(to bottom,transparent,rgba(217,119,50,.85) 12%,rgba(217,119,50,.85) 88%,transparent); }
+.guide:after { height:1px; background:linear-gradient(to right,transparent,rgba(217,119,50,.85) 12%,rgba(217,119,50,.85) 88%,transparent); }
+.placeholder { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:8px; color:#715c49; font:10px 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; }
+.placeholder svg { width:112px; height:150px; filter:drop-shadow(7px 9px 0 rgba(48,37,31,.12)); }
+.measure-card { position:relative; overflow:hidden; }
+.measure-card:after { content:""; display:block; height:4px; margin-top:12px; background:linear-gradient(90deg,var(--navy) 0 48%,var(--gold) 48% 52%,var(--red) 52% 100%); opacity:.72; }
+@media(max-width:780px) { .preview:after { top:12px; left:14px; font-size:8px; } .preview:before { inset:8px; } }
+
 </style></head>
 <body><div class="top">A collector's workbench · Measure carefully · Keep the story</div>
 <header><div class="wrap nav"><div class="brand"><span class="seal">T&amp;E</span><span>T&amp;E CARD GRADER</span></div><small>COLLECTOR WORKBENCH / LOCAL EDITION</small></div></header>
@@ -24,7 +43,20 @@ footer{background:var(--navy);color:#c9d0c9;padding:25px 0;font-size:11px}.foote
 <div class="tabs no-print"><button class="tab active" data-tab="scanner">01 · Centering Scanner</button><button class="tab" data-tab="report">02 · Report Studio</button><button class="tab" data-tab="collection">03 · My Collection</button></div>
 <section id="scanner" class="tabpane">
 <div class="grid">
-<div class="panel"><div class="eyebrow">01 / Upload & inspect</div><h2>Centering scanner</h2><div class="upload"><label for="cardImage">Choose a card photo</label><input id="cardImage" type="file" accept="image/*"><div class="small">Image is processed in your browser and is not uploaded.</div></div><div class="preview" id="preview"><div class="placeholder">Your card preview will appear here.<br>Use the sliders to enter measured border widths.</div></div><p class="notice">This first release uses collector-entered border measurements. The guide is a visual aid, not automatic image recognition or a professional grading result.</p></div>
+<div class="panel"><div class="eyebrow">01 / Upload & inspect</div><h2>Centering scanner</h2><div class="upload"><label for="cardImage">Choose a card photo</label><input id="cardImage" type="file" accept="image/*"><div class="small">Image is processed in your browser and is not uploaded.</div></div><div class="preview" id="preview"><div class="placeholder"><svg viewBox="0 0 112 150" role="presentation" aria-hidden="true">
+<rect x="5" y="4" width="102" height="142" rx="4" fill="#eadcc1" stroke="#a94e25" stroke-width="2"/>
+<rect x="11" y="10" width="90" height="130" fill="#f5ebd7" stroke="#c6a15b"/>
+<rect x="17" y="17" width="78" height="91" fill="#9eb9ae"/>
+<circle cx="78" cy="34" r="11" fill="#f2c96d"/>
+<path d="M17 88 Q38 67 57 86 T95 83 V108 H17Z" fill="#c6a15b"/>
+<path d="M17 98 H95" stroke="#f5ebd7" stroke-width="3"/>
+<path d="M42 91 L47 63 Q56 55 65 63 L72 91Z" fill="#d97732"/>
+<circle cx="56" cy="55" r="10" fill="#b9784d"/>
+<path d="M44 49 Q55 36 68 48 L66 53 H44Z" fill="#164e50"/>
+<path d="M68 65 L85 36" stroke="#eadcc1" stroke-width="4" stroke-linecap="round"/>
+<rect x="23" y="115" width="66" height="4" rx="2" fill="#164e50"/>
+<rect x="31" y="124" width="50" height="3" rx="1.5" fill="#d97732"/>
+</svg><span>Card preview / alignment guide</span><small>Choose a photo to begin</small></div></div><p class="notice">This first release uses collector-entered border measurements. The guide is a visual aid, not automatic image recognition or a professional grading result.</p></div>
 <div class="panel"><div class="eyebrow">02 / Enter measurements</div><h2>Border measurements</h2><p>Enter the visible border widths using the same unit on each side. The ratio updates as you type.</p>
 <div class="fields"><div class="field"><label for="left">Left border</label><input id="left" type="number" min="0" step=".01" value="2"></div><div class="field"><label for="right">Right border</label><input id="right" type="number" min="0" step=".01" value="2"></div><div class="field"><label for="top">Top border</label><input id="top" type="number" min="0" step=".01" value="2"></div><div class="field"><label for="bottom">Bottom border</label><input id="bottom" type="number" min="0" step=".01" value="2"></div></div>
 <div class="measure-grid" style="margin-top:16px"><div class="measure-card"><span class="small">LEFT : RIGHT</span><strong id="horizontal">50 : 50</strong><span class="small" id="hraw">2 / 2 units</span></div><div class="measure-card"><span class="small">TOP : BOTTOM</span><strong id="vertical">50 : 50</strong><span class="small" id="vraw">2 / 2 units</span></div></div>
