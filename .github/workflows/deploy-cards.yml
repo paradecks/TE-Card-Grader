@@ -11,6 +11,7 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout production revision
         uses: actions/checkout@v4
@@ -23,6 +24,14 @@ jobs:
           grep -Fq 'function ratio' app/index.html
           grep -Fq 'cardDataUrl' app/index.html
 
+      - name: Build static application
+        shell: bash
+        run: |
+          rm -rf /tmp/cards-build
+          mkdir -p /tmp/cards-build
+          cp -a app/. /tmp/cards-build/
+          test -f /tmp/cards-build/index.html
+
       - name: Configure SSH
         shell: bash
         run: |
@@ -33,7 +42,7 @@ jobs:
 
       - name: Stage application archive
         shell: bash
-        run: tar -czf /tmp/cards-app.tgz -C app .
+        run: tar -czf /tmp/cards-app.tgz -C /tmp/cards-build .
 
       - name: Upload and publish app directory
         shell: bash
@@ -46,6 +55,7 @@ jobs:
       - name: Verify live revision
         shell: bash
         run: |
-          curl --fail --silent --show-error --location https://cards.creativeentire.store/app/ | grep -Fq 'function vals' || true
-          curl --fail --silent --show-error --location https://cards.creativeentire.store/app/ | grep -Fq 'Centering scanner'
-          curl --fail --silent --show-error --location https://cards.creativeentire.store/app/ | grep -Fq 'Mark the four outside card corners'
+          curl --fail --silent --show-error --location --retry 3 --output /tmp/cards-live.html https://cards.creativeentire.store/app/
+          grep -Fq 'function vals()' /tmp/cards-live.html
+          grep -Fq 'Centering scanner' /tmp/cards-live.html
+          grep -Fq 'Mark the four outside card corners' /tmp/cards-live.html
