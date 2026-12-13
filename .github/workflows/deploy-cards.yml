@@ -3,6 +3,7 @@ name: Deploy T&E Card Grader
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -33,7 +34,7 @@ jobs:
         shell: bash
         run: tar -czf /tmp/cards-app.tgz -C app .
 
-      - name: Upload and atomically publish app directory
+      - name: Upload and publish app directory
         shell: bash
         env:
           SSH_OPTS: -i ~/.ssh/deploy_key -o BatchMode=yes
