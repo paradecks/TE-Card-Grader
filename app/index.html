@@ -53,6 +53,82 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,91,34,.28);bo
 footer{border-top:2px solid var(--red)}
 @media(min-width:1024px){.panel{padding:30px}.wrap{width:min(1320px,calc(100% - 96px))}}
 
+
+/* Collector graphics refresh — presentation only; eight-point scanner logic is untouched. */
+.preview {
+  border: 1px solid #c7c8bf;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(255,91,34,.16), transparent 62%),
+    linear-gradient(rgba(17,19,17,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17,19,17,.025) 1px, transparent 1px),
+    repeating-linear-gradient(135deg,#e4e3dc 0 12px,#f4f3ed 12px 24px);
+  background-size:auto,24px 24px,24px 24px,auto;
+}
+.preview:before {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(17,19,17,.14);
+  pointer-events:none;
+}
+.preview:after {
+  content:"T&E  /  CARD INSPECTION BAY";
+  position:absolute;
+  z-index:3;
+  top:17px;
+  left:20px;
+  color:#626660;
+  font:9px 'DM Mono',monospace;
+  letter-spacing:.14em;
+  pointer-events:none;
+}
+.preview canvas {
+  position:relative;
+  z-index:1;
+  filter:drop-shadow(0 9px 13px rgba(17,19,17,.22));
+}
+#scannerEmpty {
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+  color:#30352f;
+  font:600 10px 'DM Mono',monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+#scannerEmpty[hidden] { display:none!important; }
+#scannerEmpty svg {
+  width:112px;
+  height:142px;
+  filter:drop-shadow(7px 9px 0 rgba(17,19,17,.12));
+}
+#scannerEmpty small {
+  color:#777b72;
+  font-size:9px;
+  letter-spacing:.06em;
+  text-transform:none;
+}
+.measure-card {
+  position:relative;
+  overflow:hidden;
+}
+.measure-card:after {
+  content:"";
+  display:block;
+  height:4px;
+  margin-top:12px;
+  background:linear-gradient(90deg,var(--navy) 0 48%,var(--red) 48% 100%);
+  opacity:.72;
+}
+@media(max-width:780px) {
+  .preview:after { top:12px; left:14px; font-size:8px; }
+  .preview:before { inset:8px; }
+}
+
 </style></head>
 <body><div class="top">A collector's workbench · Measure carefully · Keep the story</div>
 <header><div class="wrap nav"><div class="brand"><span class="seal">T&amp;E</span><span>T&amp;E CARD GRADER</span></div><small>CREATIVE ENTIRE / COLLECTOR TOOLS</small></div></header>
@@ -61,7 +137,22 @@ footer{border-top:2px solid var(--red)}
 <div class="tabs no-print"><button class="tab active" data-tab="scanner">01 · Centering Scanner</button><button class="tab" data-tab="report">02 · Report Studio</button><button class="tab" data-tab="collection">03 · My Collection</button></div>
 <section id="scanner" class="tabpane">
 <div class="grid">
-<div class="panel"><div class="eyebrow">01 / Upload & inspect</div><h2>Centering scanner</h2><div class="upload"><label for="cardImage">Choose a card photo</label><input id="cardImage" type="file" accept="image/*"><div class="small">Image is processed in your browser and is not uploaded.</div></div><div class="preview" id="preview"><div class="placeholder" id="scannerEmpty">Your card preview will appear here.<br>Upload a straight-on photo, then mark the eight corners.</div><canvas id="scanCanvas" aria-label="Card image marking area" hidden></canvas></div>
+<div class="panel"><div class="eyebrow">01 / Upload & inspect</div><h2>Centering scanner</h2><div class="upload"><label for="cardImage">Choose a card photo</label><input id="cardImage" type="file" accept="image/*"><div class="small">Image is processed in your browser and is not uploaded.</div></div><div class="preview" id="preview"><div class="placeholder" id="scannerEmpty"><svg viewBox="0 0 150 190" role="presentation" aria-hidden="true">
+<defs><linearGradient id="cardGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#303630"/><stop offset="1" stop-color="#111311"/></linearGradient></defs>
+<rect x="10" y="5" width="130" height="180" rx="5" fill="#111311" stroke="#ff5b22" stroke-width="2"/>
+<rect x="17" y="12" width="116" height="166" rx="2" fill="url(#cardGlow)" stroke="#6c7169"/>
+<rect x="23" y="18" width="104" height="122" fill="#252a25" stroke="#ff5b22" stroke-width="1"/>
+<circle cx="106" cy="35" r="12" fill="#ff8759" opacity=".95"/>
+<path d="M23 117 L50 79 L68 96 L91 62 L127 108 V140 H23Z" fill="#3c5548"/>
+<path d="M23 125 L55 98 L77 112 L103 85 L127 111 V140 H23Z" fill="#ff5b22" opacity=".8"/>
+<path d="M59 112 L65 76 Q76 63 88 76 L97 112Z" fill="#e8e7df"/>
+<circle cx="78" cy="67" r="12" fill="#c68e69"/>
+<path d="M65 62 Q77 43 91 60 L89 67 H65Z" fill="#111311"/>
+<path d="M89 78 L112 48" stroke="#f1f0ea" stroke-width="4" stroke-linecap="round"/>
+<rect x="29" y="148" width="92" height="5" fill="#ff5b22"/>
+<rect x="29" y="159" width="60" height="3" fill="#b7b9b1"/>
+<rect x="29" y="166" width="78" height="3" fill="#686d65"/>
+</svg><span>Upload a straight-on card photo</span><small>Then mark the eight inspection points</small></div><canvas id="scanCanvas" aria-label="Card image marking area" hidden></canvas></div>
 <div class="notice" style="margin-top:12px"><b id="scanStepTitle">Load a card image to begin.</b><br><span id="scanStepText">Mark the four outside card corners clockwise, then the four inside image-window corners clockwise.</span><div class="small" id="scanProgress" style="margin-top:6px">0 of 8 points selected</div></div>
 <div class="btnrow no-print"><button class="btn light" id="undoPoint" disabled>Undo point</button><button class="btn light" id="resetPoints" disabled>Reset points</button><button class="btn gold" id="calculatePoints" disabled>Calculate centering</button></div><p class="notice">This first release uses collector-entered border measurements. The guide is a visual aid, not automatic image recognition or a professional grading result.</p></div>
 <div class="panel"><div class="eyebrow">02 / Enter measurements</div><h2>Border measurements</h2><p>Enter the visible border widths using the same unit on each side. The ratio updates as you type.</p>
