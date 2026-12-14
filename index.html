@@ -101,6 +101,26 @@ footer{background:var(--navy);color:#c6c9bd;padding:30px 0 38px;font-size:12px}
 @media(max-width:900px){.ce-ecosystem-bar{align-items:flex-start;flex-direction:column;gap:8px;padding:14px 22px}.ce-ecosystem-links{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:4px 18px}.ce-ecosystem-links>a,.ce-explore-summary{min-height:40px}.ce-explore-menu{z-index:1001}.ce-ecosystem-links .ce-connect{min-height:38px}}
 @media(max-width:520px){.ce-ecosystem-brand-top{font-size:16px}.ce-ecosystem-brand-top .ce-creative{font-size:14px}.ce-ecosystem-links{gap:2px 13px;font-size:11px}.ce-ecosystem-links .ce-connect{padding:0 10px}}
 </style>
+
+<style id="ce-ecosystem-footer">
+.ce-ecosystem-footer{background:#101713;color:#f1f2eb;padding:56px clamp(20px,5vw,72px) 22px;border-top:1px solid rgba(255,255,255,.12);font-family:inherit}
+.ce-ecosystem-footer *{box-sizing:border-box}
+.ce-footer-main{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(220px,1.45fr) repeat(3,minmax(130px,1fr));gap:38px;padding-bottom:42px}
+.ce-footer-brand{display:inline-flex;flex-direction:column;gap:5px;width:max-content;color:#f1f2eb;text-decoration:none;font-weight:800;line-height:1.05;letter-spacing:.02em}
+.ce-footer-brand-top{font-size:19px;white-space:nowrap}
+.ce-footer-brand-top b{color:#ff8759}
+.ce-footer-brand-bottom{font:10px/1.3 'DM Mono',monospace;letter-spacing:3.5px;color:#c1c9c1}
+.ce-footer-intro{max-width:290px;margin:18px 0 0;color:#c1c9c1;font-size:13px;line-height:1.7}
+.ce-footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.ce-footer-col h3{margin:0 0 5px;color:#ff9a6c;font:700 10px/1.3 'DM Mono',monospace;letter-spacing:1.6px}
+.ce-footer-col a{color:#e2e7df;text-decoration:none;font-size:12px;line-height:1.5;transition:color .18s ease}
+.ce-footer-col a:hover{color:#ff9a6c}
+.ce-footer-bottom{max-width:1400px;margin:0 auto;padding-top:19px;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.ce-footer-copyright{color:#f1f2eb;font-size:10px;font-weight:700;letter-spacing:.08em}
+.ce-footer-note{color:#aeb8ae;font-size:10px;letter-spacing:.06em}
+@media(max-width:760px){.ce-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}.ce-footer-brand-block{grid-column:1/-1}.ce-footer-bottom{align-items:flex-start;flex-direction:column;gap:8px}}
+@media(max-width:390px){.ce-footer-main{gap:26px 14px}.ce-footer-col a{font-size:11px}}
+</style>
 </head>
 <body>
 
@@ -168,7 +188,44 @@ footer{background:var(--navy);color:#c6c9bd;padding:30px 0 38px;font-size:12px}
 </div></section>
 <section><div class="wrap"><div class="callout"><div><div class="section-label" style="color:#C6A15B">Pull up a seat, collector</div><h2>The best part of collecting is the story behind the card.</h2><p>We’re rebuilding T&amp;E Card Grader for the hobby community, with transparent tools, local-first thinking, and room to grow together.</p></div><a class="btn btn-gold" href="https://github.com/paradecks/TE-Card-Grader">Follow along on GitHub ↗</a></div></div></section>
 </main>
-<footer><div class="wrap footer-row"><span class="footer-brand">T&amp;E CARD GRADER</span><span>Independent collector project · Open-source release in progress</span><span>Not affiliated with or endorsed by PSA, SGC, or any grading company.</span></div></footer>
+
+<footer class="ce-ecosystem-footer">
+  <div class="ce-footer-main">
+    <div class="ce-footer-brand-block">
+      <a class="ce-footer-brand" href="https://creativeentire.store/#top" aria-label="Creative Entire home">
+        <span class="ce-footer-brand-top">TJH<span> <b>↗</b> </span>CREATIVE</span>
+        <span class="ce-footer-brand-bottom">ENTIRE</span>
+      </a>
+      <p class="ce-footer-intro">Different worlds. One creative signal. Independent ideas, connected possibilities.</p>
+    </div>
+    <nav class="ce-footer-col" aria-label="Explore Creative Entire">
+      <h3>EXPLORE</h3>
+      <a href="https://creativeentire.store/#top">Home</a>
+      <a href="https://creativeentire.store/#mindset">About</a>
+      <a href="https://portfolio.creativeentire.store/#services">Services</a>
+      <a href="https://showcase.creativeentire.store/">Showcase</a>
+      <a href="https://portfolio.creativeentire.store/#in-development">Coming Soon</a>
+    </nav>
+    <nav class="ce-footer-col" aria-label="Discover projects">
+      <h3>DISCOVER</h3>
+      <a href="https://showcase.creativeentire.store/">Digital Products &amp; Tools</a>
+      <a href="https://www.theoryoperations.com/">T.H.E.O.R.Y. Gateway</a>
+      <a href="https://chordscribe.creativeentire.store/">ChordScribe</a>
+      <a href="https://cards.creativeentire.store/">T&amp;E Card Collecting Tools</a>
+    </nav>
+    <nav class="ce-footer-col" aria-label="Connect and information">
+      <h3>CONNECT</h3>
+      <a href="https://creativeentire.store/#connect">Let's Connect ↗</a>
+      <a href="mailto:contact@creativeentire.store">Email</a>
+      <a href="https://legal.creativeentire.store/">Legal &amp; Privacy</a>
+      <a href="https://creativeentire.store/#top">Back to top ↑</a>
+    </nav>
+  </div>
+  <div class="ce-footer-bottom">
+    <span class="ce-footer-copyright">© 2026 CREATIVE ENTIRE / TIMOTHY JAMES HAIR</span>
+    <span class="ce-footer-note">INDEPENDENT IDEAS. CONNECTED POSSIBILITIES.</span>
+  </div>
+</footer>
 </div>
 </body>
 </html>
