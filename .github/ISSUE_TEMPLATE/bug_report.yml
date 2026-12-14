@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a reproducible problem in a T&E collector tool
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please do not include private collection data, API keys, passwords or images you do not have permission to share."
+  - type: input
+    id: product
+    attributes:
+      label: Product
+      description: Which of the five products is affected?
+      placeholder: Centering Scanner
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: Chrome on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Safe test details
+      description: Add synthetic measurements or a test fixture, not private card photos.
+    validations:
+      required: false

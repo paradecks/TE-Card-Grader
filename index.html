@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102a43">
 <meta name="description" content="T&E Card Grader — a collector-first toolkit for card centering, condition notes and personal grading reports. Built for the love of the hobby.">
-<title>T&E Card Grader — Take Me Out to the Ballgame</title>
+<title>T&E Card Collecting Tools — Built for Collectors</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Rye&display=swap');
+500&family=DM+Sans:wght@400;500;600;700;800;900&family=Rye&display=swap');
 :root{--navy:#102a43;--navy2:#183b56;--cream:#fff4d8;--paper:#f7e8c3;--red:#b9362b;--red2:#8f251f;--gold:#f2bd4b;--ink:#182a36;--muted:#6f6858;--line:rgba(16,42,67,.17);--white:#fffaf0}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif}
 a{color:inherit}.shell{overflow:hidden}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
@@ -76,14 +76,39 @@ footer{background:var(--navy);color:#c6c9bd;padding:30px 0 38px;font-size:12px}
 .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{font:16px Rye,serif;color:var(--gold)}
 @media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero{padding:52px 0 75px}.artboard{min-height:410px}.feature-grid{grid-template-columns:1fr}.process-grid{grid-template-columns:1fr 1fr}.navlinks a:not(.nav-cta){display:none}}
 @media(max-width:480px){.wrap{width:min(100% - 30px,1160px)}nav{height:70px}.brand{font-size:11px}.hero h1{font-size:55px}.lead{font-size:16px}.artboard{min-height:370px}.baseball-card{transform:scale(.86) rotate(7deg)}.ticket{left:-1%;bottom:16px;transform:scale(.8) rotate(-9deg)}.cracker{right:0;transform:scale(.85) rotate(9deg)}.process-grid{grid-template-columns:1fr 1fr}.callout{padding:28px 22px;display:block}.callout .btn{margin-top:10px}}
+
+/* Visual refresh — retain original homepage layout and all existing destinations */
+:root{--navy:#171a1b;--navy2:#252b2b;--cream:#202526;--paper:#292e2e;--red:#c46d36;--red2:#76513b;--gold:#d6ad63;--ink:#eee8dc;--muted:#b9b2a5;--line:#45413a;--white:#292e2e}
+body,main{background:#202526;color:#eee8dc}
+.topline{background:#76513b;color:#f6ead5;border-bottom:1px solid #d6ad63}
+header, .hero{background:#171a1b;color:#f4ead7}
+.brand{letter-spacing:.08em}
+.brandmark{border-color:#4f9b91;color:#d6ad63;box-shadow:inset 0 0 0 3px #171a1b,inset 0 0 0 4px #d6ad63}
+.navlinks a{color:#ded5c4}.navlinks a:hover{color:#d6ad63}
+.nav-cta,.btn-gold{background:#d6ad63;color:#171a1b!important;border-color:#d6ad63}
+.hero:before{opacity:.08}.hero:after{background:#202526}
+.kicker{color:#d6ad63}.lead{color:#c8c0b2}
+.btn-outline{border-color:#4f9b91;color:#e6eee8}
+.marquee{background:#76513b;color:#f6ead5}
+.section-label{color:#d6ad63}
+h2{color:#f4ead7}
+.intro{color:#c1baad}
+.feature{background:#292e2e;border:1px solid #45413a;box-shadow:0 10px 28px #0003}
+.feature:before{background:#4f9b91}.feature h3{color:#e2bd79}.feature p{color:#c1baad}
+.feature a{color:#70b5aa}
+.process{background:#252a2a}.process-step{border-color:#c46d36}.process-step b{color:#e2bd79}.process-step p{color:#c1baad}
+.callout{background:#171a1b;border:1px solid #45413a}.callout h2{color:#f4ead7}.callout p{color:#c1baad}
+footer{background:#111415;color:#c1baad;border-top:1px solid #45413a}
+.footer-brand{color:#d6ad63}
+@media(max-width:800px){.navlinks{gap:12px}.navlinks a{font-size:12px}}
 </style>
 </head>
 <body>
 <div class="shell">
-<div class="topline">A little old-school baseball spirit. A whole lot of card-collecting love.</div>
+<div class="topline">T&amp;E CARD COLLECTING TOOLS · Collector culture meets modern card technology</div>
 <header><div class="wrap"><nav>
-<a class="brand" href="#"><span class="brandmark">T&amp;E</span><span>T&amp;E CARD GRADER</span></a>
-<div class="navlinks"><a href="#tools">The toolkit</a><a href="#workflow">How it works</a><a href="PRODUCT.md">About the project</a><a class="nav-cta" href="https://github.com/paradecks/TE-Card-Grader">Follow the build ↗</a></div>
+<a class="brand" href="#"><span class="brandmark">T&amp;E</span><span>T&amp;E CARD COLLECTING TOOLS</span></a>
+<div class="navlinks"><a href="products/index.html">Five Products</a><a href="pricing.html">Pricing</a><a href="#workflow">How it works</a><a class="nav-cta" href="app/">Open Workbench ↗</a></div>
 </nav></div></header>
 <section class="hero"><div class="wrap hero-grid">
 <div><div class="kicker">For the love of the hobby</div>
@@ -102,13 +127,16 @@ footer{background:var(--navy);color:#c6c9bd;padding:30px 0 38px;font-size:12px}
 <div class="marquee">Collect the memories <span>✦</span> Respect the details <span>✦</span> Love the hobby <span>✦</span> Keep the story</div>
 <main>
 <section id="tools"><div class="wrap">
-<div class="section-label">Your collector's workbench</div><h2>Three tools. One happy place<br>for your cards.</h2>
-<p class="intro">We’re bringing the original T&amp;E tools together into one simple experience — made to help hobbyists document what they see, understand what they measure, and keep a better record of the cards they love.</p>
+<div class="section-label">Your collector's workbench</div><h2>Five products. Two stay free.<br>All for the hobby.</h2>
+<p class="intro">The T&amp;E family is becoming five focused products: two free tools for the community, plus three premium products for collectors who want more automation, presentation and organization. Sports launches first, with Pokémon and Marvel editions planned on the shared engine.</p>
 <div class="feature-grid">
-<article class="feature"><div class="feature-no">01 / THE MEASURE</div><h3>Centering Scanner</h3><p>Bring in a card photo, inspect its borders, and review horizontal and vertical centering measurements with a clear visual guide.</p></article>
-<article class="feature"><div class="feature-no">02 / THE KEEPSAKE</div><h3>Grading Report Studio</h3><p>Bring card details, front-and-back images, measurements, and your own inspection notes together in a clean, printable report.</p></article>
-<article class="feature"><div class="feature-no">03 / THE COLLECTION</div><h3>Mobile Card Records</h3><p>Keep condition notes, preview a slab-inspired presentation, and export your personal records and images.</p></article>
+<article class="feature"><div class="feature-no">01 / FREE</div><h3>Centering Scanner</h3><p>Transparent eight-point border measurements. A free tool for every collector.</p><a href="products/centering-scanner.html">Explore ↗</a></article>
+<article class="feature"><div class="feature-no">02 / FREE</div><h3>Report Studio</h3><p>Build a personal inspection report with photos, measurements and your own notes.</p><a href="products/report-studio.html">Explore ↗</a></article>
+<article class="feature"><div class="feature-no">03 / PREMIUM</div><h3>AI Card Inspector</h3><p>Optional visual observations, evidence and uncertainty—with human review.</p><a href="products/ai-inspector.html">Explore ↗</a></article>
+<article class="feature"><div class="feature-no">04 / PREMIUM</div><h3>Slab &amp; Label Studio</h3><p>Create personal presentation labels and slab-inspired keepsakes.</p><a href="products/slab-studio.html">Explore ↗</a></article>
+<article class="feature"><div class="feature-no">05 / PREMIUM</div><h3>Collection Manager</h3><p>Organize, preserve and export the records behind your collection.</p><a href="products/collection-manager.html">Explore ↗</a></article>
 </div>
+<div style="margin-top:24px"><a class="btn btn-gold" href="products/index.html">Explore all five products ↗</a></div>
 </div></section>
 <section class="process" id="workflow"><div class="wrap">
 <div class="section-label">A good day at the ballpark</div><h2>Open a pack. Make a memory.<br>Keep the details.</h2>
@@ -122,7 +150,7 @@ footer{background:var(--navy);color:#c6c9bd;padding:30px 0 38px;font-size:12px}
 </div></section>
 <section><div class="wrap"><div class="callout"><div><div class="section-label" style="color:#f2bd4b">Pull up a seat, collector</div><h2>The best part of collecting is the story behind the card.</h2><p>We’re rebuilding T&amp;E Card Grader for the hobby community, with transparent tools, local-first thinking, and room to grow together.</p></div><a class="btn btn-gold" href="https://github.com/paradecks/TE-Card-Grader">Follow along on GitHub ↗</a></div></div></section>
 </main>
-<footer><div class="wrap footer-row"><span class="footer-brand">T&amp;E CARD GRADER</span><span>Independent collector project · Open-source release in progress</span><span>Not affiliated with or endorsed by PSA, SGC, or any grading company.</span></div></footer>
+<footer><div class="wrap footer-row"><span class="footer-brand">T&amp;E CARD GRADER</span><span>Independent collector project · Open-source release in progress</span><span>Not affiliated with or endorsed by PSA, SGC, or any grading company.</span><div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div></div></footer>
 </div>
 </body>
 </html>

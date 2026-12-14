@@ -1,0 +1,38 @@
+name: Validate T&E Card Grader
+on:
+  push:
+    branches: [main, revival/combined-hobby-workbench, launch/sports-flagship-site]
+  pull_request:
+    branches: [main, revival/combined-hobby-workbench]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app/js/centering-geometry.js
+          node --check app/js/record-schema.js
+          node --check app/js/report-engine.js
+      - name: Test record migration and report rendering
+        run: node tests/record-schema.test.js
+      - name: Test centering geometry fixtures
+        run: node tests/centering-geometry.test.js
+      - name: Test five-product catalog and pricing
+        run: node tests/product-catalog.test.js
+      - name: Check embedded workbench script
+        run: node tests/check-inline-script.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile API service
+        run: python -m py_compile api/main.py
+      - name: Validate Docker Compose configuration
+        run: touch .env && docker compose config --quiet
+      - name: Build API container
+        run: docker build --tag te-card-grader-api:ci ./api
